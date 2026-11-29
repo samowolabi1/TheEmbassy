@@ -15,6 +15,23 @@ use Illuminate\Support\Carbon;
 
 class DatabaseSeeder extends Seeder
 {
+    /** The design's example announcements; admin › Clear demo data can remove them. */
+    public const STARTER_ANNOUNCEMENTS = [
+        ['tag' => 'Prayer', 'tone' => 'wash', 'title' => 'Midweek prayer moves online', 'body' => 'Join on YouTube Live every [Day] at [Time].'],
+        ['tag' => 'Units', 'tone' => 'ice', 'title' => 'Choir and media auditions are open', 'body' => 'Sign up with the unit heads or in your account before 20 November.'],
+        ['tag' => 'This Sunday', 'tone' => 'wash', 'title' => 'Thanksgiving service and family lunch', 'body' => 'Wear white and gold. Lunch is served after service.'],
+    ];
+
+    /** The design's example events: [slug, title, tag, starts, summary, venue, featured]. */
+    public const STARTER_EVENTS = [
+        ['worship-night', 'Worship Night', 'Worship', '2026-11-06 18:00', 'A night of worship and prayer with the Tribe choir.', 'Main sanctuary', false],
+        ['royal-youth-convention', 'Royal Youth Convention', 'Convention', '2026-11-14 16:00', 'Worship, honest conversations and the biggest Tribe hangout of the year. Bring a friend.', 'Main sanctuary', true],
+        ['career-and-purpose-clinic', 'Career & Purpose Clinic', 'Career', '2026-11-21 11:00', 'CV reviews, mentoring and panels with professionals from the church.', 'Hall B', false],
+        ['thanksgiving-sunday', 'Thanksgiving Sunday', 'Thanksgiving', '2026-11-29 09:00', 'Wear white and gold. Family lunch after service.', 'Main sanctuary', false],
+        ['community-outreach', 'Community Outreach', 'Outreach', '2026-12-05 09:00', 'Taking food, care packs and the gospel to [Location]. Volunteers welcome.', '[Location]', false],
+        ['carols-by-candlelight', 'Carols by Candlelight', 'Carols', '2026-12-19 18:00', 'Carols, candles and the Christmas story.', 'Main sanctuary', false],
+    ];
+
     use WithoutModelEvents;
 
     /**
@@ -50,11 +67,7 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        $announcements = [
-            ['tag' => 'Prayer', 'tone' => 'wash', 'title' => 'Midweek prayer moves online', 'body' => 'Join on YouTube Live every [Day] at [Time].'],
-            ['tag' => 'Units', 'tone' => 'ice', 'title' => 'Choir and media auditions are open', 'body' => 'Sign up with the unit heads or in your account before 20 November.'],
-            ['tag' => 'This Sunday', 'tone' => 'wash', 'title' => 'Thanksgiving service and family lunch', 'body' => 'Wear white and gold. Lunch is served after service.'],
-        ];
+        $announcements = self::STARTER_ANNOUNCEMENTS;
 
         // Oldest first, so the first one in the design ends up newest and shows at the top.
         foreach ($announcements as $i => $announcement) {
@@ -71,16 +84,7 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        $events = [
-            ['worship-night', 'Worship Night', 'Worship', '2026-11-06 18:00', 'A night of worship and prayer with the Tribe choir.', 'Main sanctuary', false],
-            ['royal-youth-convention', 'Royal Youth Convention', 'Convention', '2026-11-14 16:00', 'Worship, honest conversations and the biggest Tribe hangout of the year. Bring a friend.', 'Main sanctuary', true],
-            ['career-and-purpose-clinic', 'Career & Purpose Clinic', 'Career', '2026-11-21 11:00', 'CV reviews, mentoring and panels with professionals from the church.', 'Hall B', false],
-            ['thanksgiving-sunday', 'Thanksgiving Sunday', 'Thanksgiving', '2026-11-29 09:00', 'Wear white and gold. Family lunch after service.', 'Main sanctuary', false],
-            ['community-outreach', 'Community Outreach', 'Outreach', '2026-12-05 09:00', 'Taking food, care packs and the gospel to [Location]. Volunteers welcome.', '[Location]', false],
-            ['carols-by-candlelight', 'Carols by Candlelight', 'Carols', '2026-12-19 18:00', 'Carols, candles and the Christmas story.', 'Main sanctuary', false],
-        ];
-
-        foreach ($events as [$slug, $title, $tag, $starts, $summary, $venue, $featured]) {
+        foreach (self::STARTER_EVENTS as [$slug, $title, $tag, $starts, $summary, $venue, $featured]) {
             $event = Event::create([
                 'slug' => $slug, 'title' => $title, 'tag' => $tag, 'summary' => $summary, 'venue' => $venue,
                 'starts_at' => Carbon::parse($starts, config('app.timezone')),

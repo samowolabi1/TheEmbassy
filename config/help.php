@@ -442,6 +442,7 @@ return [
             'area' => 'settings',
             'about' => 'Church details shown on the website, check-in, messaging and other settings, and who can use this dashboard.',
             'faqs' => [
+                ['How do I clear the demo data?', 'Press "Clear demo data" at the top of Settings & roles. It lists what will go: the made-up demo members, sellers and staff logins with everything that belongs to them, and the demo articles, events, books, money records and empowerment programme. Tick whether to remove the example announcements, events and blog articles too, type CLEAR and press the button. Settings, your own staff, units, funds, bank accounts, Bible verses and anything you added yourself stay. Only administrators and the pastor in charge can do this, and it can\'t be undone.'],
                 ['How do I add a staff member?', 'Under Staff, add their email and pick a role. Each role only sees its own areas; the table shows what each role can open.'],
                 ['Why can\'t I see the giving or currency settings?', 'Those belong to the pastor in charge (super admin) and are on the Giving and treasury pages.'],
                 ['How do members get notifications?', 'By email to start: it\'s the default for every notification. Under Notifications you can also switch on WhatsApp (once the WhatsApp Business details are added; Meta charges per message) and switch app notifications on or off. Text messages aren\'t used.'],

@@ -39,6 +39,12 @@ class MemberDemoSeeder extends Seeder
 {
     public const PASSWORD = 'demo-password';
 
+    /** First-timer cards: [name, invited by, wants to join]. Also used by admin › Clear demo data. */
+    public const FIRST_TIMERS = [['Chiamaka Eze', 'Ada Okafor', true], ['Seun Afolabi', null, false], ['Joy Nnamdi', 'Tunde Bakare', true], ['Kelvin Musa', null, true], ['Rita Okoro', 'Grace Nwosu', false]];
+
+    /** House fellowships made when there are none. */
+    public const FELLOWSHIPS = ['Yaba & Akoka', 'Surulere', 'Ikeja & Ogba', 'Lekki & Ajah'];
+
     private const AREAS = ['Yaba', 'Surulere', 'Ikeja', 'Lekki', 'Ajah', 'Gbagada', 'Akoka', 'Ikorodu', 'Festac', 'Ogba', 'Magodo', 'Ilupeju'];
 
     public function run(): void
@@ -190,7 +196,7 @@ class MemberDemoSeeder extends Seeder
     private function fellowships(): Collection
     {
         if (Fellowship::count() === 0) {
-            foreach (['Yaba & Akoka', 'Surulere', 'Ikeja & Ogba', 'Lekki & Ajah'] as $name) {
+            foreach (self::FELLOWSHIPS as $name) {
                 Fellowship::create(['name' => $name, 'area' => $name, 'meets' => 'Thursdays, 6:30 PM']);
             }
         }
@@ -357,7 +363,7 @@ class MemberDemoSeeder extends Seeder
     {
         $lastSunday = $services->where('kind', 'sunday')->sortByDesc('held_on')->first();
 
-        foreach ([['Chiamaka Eze', 'Ada Okafor', true], ['Seun Afolabi', null, false], ['Joy Nnamdi', 'Tunde Bakare', true], ['Kelvin Musa', null, true], ['Rita Okoro', 'Grace Nwosu', false]] as $i => [$name, $invitedBy, $join]) {
+        foreach (self::FIRST_TIMERS as $i => [$name, $invitedBy, $join]) {
             FirstTimer::firstOrCreate(['name' => $name, 'visited_on' => $lastSunday->held_on->copy()->subWeeks($i % 2)], [
                 'phone' => '0809 '.mt_rand(100, 999).' '.mt_rand(1000, 9999), 'invited_by' => $invitedBy, 'wants_to_join' => $join,
                 'notes' => $join ? 'Would like to join a unit.' : null,

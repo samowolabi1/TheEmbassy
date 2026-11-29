@@ -682,6 +682,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
 
         Route::middleware('can:manage,"settings"')->group(function () {
+            Route::get('/demo-data', [Admin\DemoDataController::class, 'show'])->name('demo-data');
+            Route::delete('/demo-data', [Admin\DemoDataController::class, 'clear'])->middleware('throttle:5,1')->name('demo-data.clear');
             Route::get('/settings', [Admin\SettingsController::class, 'edit'])->name('settings.edit');
             Route::put('/settings', [Admin\SettingsController::class, 'update'])->name('settings.update');
             Route::get('/settings/server', fn (ServerCheck $check) => view('admin.server', ['checks' => collect($check->run())]))->name('server');

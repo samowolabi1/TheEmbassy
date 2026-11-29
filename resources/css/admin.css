@@ -2357,3 +2357,35 @@ input[type='file'] {
 .verse-row details[open] {
   flex: 1 1 100%;
 }
+
+/* Clear demo data */
+.demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.demo-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.demo-list li:last-child {
+  border-bottom: 0;
+}
+.demo-list strong {
+  font-variant-numeric: tabular-nums;
+}
+.demo-sub {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.btn--danger-solid,
+.btn--danger-solid:hover {
+  background: #b3261e;
+  color: var(--white);
+  border: 0;
+}

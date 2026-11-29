@@ -28,7 +28,7 @@ class LibraryDemoSeeder extends Seeder
 {
     public const PASSWORD = 'demo-password';
 
-    private const BOOKS = [
+    public const BOOKS = [
         ['The Purpose Driven Life', 'Rick Warren', 'christian-living', 3, 'A1', 'Forty short chapters on why you are here, written to be read one a day.'],
         ['Mere Christianity', 'C. S. Lewis', 'christian-living', 2, 'A1', 'A clear, thoughtful case for the Christian faith, first given as radio talks.'],
         ['My Utmost for His Highest', 'Oswald Chambers', 'devotional', 2, 'A2', 'A reading for every day of the year, honest and searching.'],
