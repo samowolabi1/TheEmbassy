@@ -680,7 +680,7 @@ input[type='file']:not(.sr-only) {
 @media (max-width: 760px), (pointer: coarse) {
   html input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),
   html select,
-  html textarea { font-size: 16px !important; }
+  html textarea { font-size: max(16px, 1em) !important; } /* at least 16px; big boxes like the Give amount keep their size */
   html input[type=file] { font-size: 15px; }
   html .login__remember,
   html .check,

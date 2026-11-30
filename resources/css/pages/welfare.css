@@ -401,3 +401,21 @@ p.welfare-lead {
   background: var(--wash);
   color: var(--navy);
 }
+.give-need__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sand);
+  overflow: hidden;
+}
+.give-need__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), #c8901a);
+}
+.give-need__back {
+  align-self: flex-start;
+  text-align: left;
+  color: var(--navy);
+  text-decoration: underline;
+}

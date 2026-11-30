@@ -43,6 +43,8 @@
 }
 
 .give-form {
+  /* Links to #donate land with the whole form in view, below the sticky header. */
+  scroll-margin-top: 110px;
   flex: 1 1 420px;
   min-width: 0;
   max-width: 520px;

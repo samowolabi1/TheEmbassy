@@ -8,7 +8,7 @@
     $naira = fn (int $kobo) => '₦'.number_format(intdiv($kobo, 100));
     $lines = fn ($text) => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text))));
     $paragraphs = fn ($text) => array_values(array_filter(array_map('trim', preg_split('/\R\s*\R/', trim((string) $text)))));
-    $giveUrl = fn ($need = null) => route('give', array_filter(['fund' => $fund?->id, 'need' => $need?->id])).'#amount';
+    $giveUrl = fn ($need = null) => route('give', array_filter(['fund' => $fund?->id, 'need' => $need?->id])).'#donate';
     $openNeeds = $needs->where('status', 'open');
     $whatsapp = $c['contact_whatsapp'] ? 'https://wa.me/'.preg_replace('/\D/', '', preg_replace('/^0/', '234', (string) $c['contact_whatsapp'])) : null;
     $jump = array_filter([

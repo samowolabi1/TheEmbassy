@@ -125,11 +125,15 @@ class WelfarePageTest extends TestCase
         $need = WelfareNeed::create(['title' => 'School fees', 'target' => 10_000_000, 'status' => 'open']);
 
         $this->get(route('welfare'))->assertSee(e(route('give', ['fund' => $fund->id, 'need' => $need->id])), false);
-        $this->get(route('give', ['fund' => $fund->id, 'need' => $need->id]))->assertSee('For the welfare need')->assertSee('School fees');
+        // Only the welfare fund is offered for a need, and a gift sent with another fund still goes to welfare.
+        $building = Fund::firstWhere('name', 'Building fund');
+        $this->get(route('give', ['fund' => $fund->id, 'need' => $need->id]))->assertSee('GIVING TO A WELFARE NEED')->assertSee('School fees')
+            ->assertSee('Your gift goes to')->assertDontSee('value="'.$building->id.'"', false);
+        $this->get(route('give', ['need' => 999]))->assertDontSee('GIVING TO A WELFARE NEED')->assertSee('Building fund');
 
-        $this->post(route('give.store'), ['amount' => '5000', 'fund' => $fund->id, 'need' => $need->id, 'email' => 'a@b.com'])->assertRedirect('https://checkout.paystack.com/g');
+        $this->post(route('give.store'), ['amount' => '5000', 'fund' => $building->id, 'need' => $need->id, 'email' => 'a@b.com'])->assertRedirect('https://checkout.paystack.com/g');
         $gift = Gift::sole();
-        $this->assertSame($need->id, $gift->welfare_need_id);
+        $this->assertSame([$need->id, $fund->id], [$gift->welfare_need_id, $gift->fund_id]);
         $gift->forceFill(['status' => Gift::PAID])->save();
         $this->assertSame(500_000, $need->raised());
 

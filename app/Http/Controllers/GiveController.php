@@ -7,6 +7,7 @@ use App\Models\Fund;
 use App\Models\Gift;
 use App\Models\WelfareNeed;
 use App\Services\Payments\Payments;
+use App\Services\Welfare\WelfarePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -21,16 +22,23 @@ use RuntimeException;
  */
 class GiveController extends Controller
 {
-    public function create(Request $request, Payments $payments): View
+    public function create(Request $request, Payments $payments, WelfarePage $welfare): View
     {
         Fund::ensureDefaults();
         $funds = Fund::active()->get();
         $donationFunds = $funds->where('online', true)->values();
         $appeal = $donationFunds->first(fn (Fund $f) => $f->target);
         $accounts = BankAccount::active()->get();
-        // Coming from the Welfare page: that fund ready picked, and the need it's for.
+        // Coming from the Welfare page: that fund ready picked. Giving to one of its needs, the gift
+        // can only go to the welfare fund, so that's the only one offered.
         $picked = $donationFunds->firstWhere('id', (int) $request->query('fund')) ?? $donationFunds->first();
         $need = $request->filled('need') ? WelfareNeed::where('status', 'open')->find((int) $request->query('need')) : null;
+        $welfareFund = $need ? $welfare->fund() : null;
+        if ($need && $welfareFund) {
+            $picked = $welfareFund;
+        } else {
+            $need = null;
+        }
 
         return view('pages.give', [
             'picked' => $picked,
@@ -50,7 +58,7 @@ class GiveController extends Controller
         ]);
     }
 
-    public function store(Request $request, Payments $payments): RedirectResponse
+    public function store(Request $request, Payments $payments, WelfarePage $welfare): RedirectResponse
     {
         $request->merge(['amount' => preg_replace('/[^\d]/', '', (string) $request->input('amount'))]);
         $data = $request->validate([
@@ -65,6 +73,11 @@ class GiveController extends Controller
             'amount.min' => 'Please enter an amount of at least ₦'.number_format(config('finance.min_gift')).'.',
             'fund.*' => 'Choose a donation to give towards. Tithes and offerings are by bank transfer.',
         ]);
+
+        // A gift to a welfare need always goes to the welfare fund, whatever fund came with it.
+        if (! empty($data['need'])) {
+            $data['fund'] = $welfare->fund()?->id ?? $data['fund'];
+        }
 
         if (! $payments->enabled()) {
             throw ValidationException::withMessages(['amount' => 'Online giving is not switched on yet. Please use the bank transfer details below for now.']);

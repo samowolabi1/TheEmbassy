@@ -24,12 +24,24 @@
 
             @if ($funds->isNotEmpty())
 
-            <form method="POST" action="{{ route('give.store') }}#amount" class="give-form" id="donate" data-give-form @if ($paymentsEnabled) data-payments-on @endif novalidate>
+            <form method="POST" action="{{ route('give.store') }}#donate" class="give-form" id="donate" data-give-form @if ($paymentsEnabled) data-payments-on @endif novalidate>
                 @csrf
-                <div class="stack" style="gap: 4px">
-                    <span class="give-form__title">Donate online</span>
-                    <span class="give-note" style="text-align: left">For donations only. Tithes and offerings are by <a href="#tithes" style="color: inherit; text-decoration: underline">bank transfer</a>.</span>
-                </div>
+                @if ($need)
+                    <div class="stack" style="gap: 8px">
+                        <span class="give-label">GIVING TO A WELFARE NEED</span>
+                        <span class="give-form__title">{{ $need->title }}</span>
+                        @if ($need->target)
+                            <div class="give-need__bar" role="progressbar" aria-label="Given so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $need->percent() }}"><span style="width: {{ $need->percent() }}%"></span></div>
+                            <span class="give-note" style="text-align: left"><strong>₦{{ number_format(intdiv($need->raised(), 100)) }}</strong> given of ₦{{ number_format(intdiv($need->target, 100)) }}</span>
+                        @endif
+                        <a href="{{ route('welfare') }}#needs" class="give-note give-need__back">Back to the Welfare page</a>
+                    </div>
+                @else
+                    <div class="stack" style="gap: 4px">
+                        <span class="give-form__title">Donate online</span>
+                        <span class="give-note" style="text-align: left">For donations only. Tithes and offerings are by <a href="#tithes" style="color: inherit; text-decoration: underline">bank transfer</a>.</span>
+                    </div>
+                @endif
 
                 <div class="stack" style="gap: 10px">
                     <label class="give-label" for="amount">AMOUNT</label>
@@ -45,6 +57,12 @@
                     </div>
                 </div>
 
+                @if ($need)
+                    {{-- A gift to a need goes to the welfare fund, so there's nothing to choose. --}}
+                    <input type="hidden" name="fund" value="{{ $picked->id }}">
+                    <input type="hidden" name="need" value="{{ $need->id }}">
+                    <p class="give-need">Your gift goes to <strong>{{ $picked->name }}</strong>, for this need.</p>
+                @else
                 <fieldset class="stack funds-wrap">
                     <legend class="give-label">DONATE TOWARDS</legend>
                     <div class="funds">
@@ -53,11 +71,8 @@
                         @endforeach
                     </div>
                 </fieldset>
-
-                @if ($need)
-                    <input type="hidden" name="need" value="{{ $need->id }}">
-                    <p class="give-need">For the welfare need: <strong>{{ $need->title }}</strong></p>
                 @endif
+
                 <label class="field give-email">EMAIL FOR YOUR RECEIPT
                     <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" required placeholder="you@example.com" autocomplete="email">
                 </label>
@@ -147,7 +162,7 @@
                         <div class="progress__bar" style="width: {{ $percent }}%"></div>
                     </div>
                     <span class="building__givers">{{ number_format($appealGivers) }} {{ \Illuminate\Support\Str::plural('giver', $appealGivers) }} so far</span>
-                    <a href="#amount" class="btn btn--navy btn--md" style="align-self: flex-start" data-pick-fund>Give to the {{ \Illuminate\Support\Str::lower($appeal->name) }}</a>
+                    <a href="#donate" class="btn btn--navy btn--md" style="align-self: flex-start" data-pick-fund>Give to the {{ \Illuminate\Support\Str::lower($appeal->name) }}</a>
                 </div>
             </div>
         </section>
