@@ -61,9 +61,12 @@
 .welfare-about > .stack {
   max-width: 820px;
 }
-.welfare-lead {
+.welfare-section-head {
+  margin-bottom: 22px;
+}
+p.welfare-lead {
   max-width: 720px;
-  margin: 12px 0 20px;
+  margin: -8px 0 22px;
 }
 .welfare-note {
   margin: 0;

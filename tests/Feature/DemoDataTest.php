@@ -8,9 +8,14 @@ use App\Models\Event;
 use App\Models\Member;
 use App\Models\Post;
 use App\Models\Service;
+use App\Models\Testimony;
 use App\Models\Unit;
 use App\Models\User;
 use App\Models\Verse;
+use App\Models\WelfareItem;
+use App\Models\WelfareNeed;
+use App\Models\WelfareProject;
+use App\Models\WelfareResponse;
 use App\Services\Tokens\Ledger;
 use Database\Seeders\BlogDemoSeeder;
 use Database\Seeders\DatabaseSeeder;
@@ -20,6 +25,7 @@ use Database\Seeders\LibraryDemoSeeder;
 use Database\Seeders\MarketDemoSeeder;
 use Database\Seeders\MemberDemoSeeder;
 use Database\Seeders\MoneyDemoSeeder;
+use Database\Seeders\WelfareDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -34,13 +40,15 @@ class DemoDataTest extends TestCase
     {
         Mail::fake();
         Storage::fake('public', ['url' => config('filesystems.disks.public.url')]);
-        $this->seed([DatabaseSeeder::class, MemberDemoSeeder::class, MoneyDemoSeeder::class, EventDemoSeeder::class, MarketDemoSeeder::class, LibraryDemoSeeder::class, BlogDemoSeeder::class, EmpowermentDemoSeeder::class]);
+        $this->seed([DatabaseSeeder::class, MemberDemoSeeder::class, MoneyDemoSeeder::class, EventDemoSeeder::class, MarketDemoSeeder::class, LibraryDemoSeeder::class, BlogDemoSeeder::class, EmpowermentDemoSeeder::class, WelfareDemoSeeder::class]);
 
         // The church's own: its admin, a real member who came to a demo-era service, an article, Crowns.
         $admin = User::factory()->staff('super')->create(['email' => 'pastor@church.org']);
         $real = Member::factory()->active()->create(['email' => 'ada@church.org']);
         $shared = Service::orderByDesc('held_on')->first();
         $shared->members()->attach($real->id, ['mode' => 'in_person', 'checked_in_at' => now()]);
+        $ownNeed = WelfareNeed::create(['title' => 'Our own real need', 'status' => 'open']);
+        $this->assertSame(16, WelfareResponse::count());
         $post = Post::create(['title' => 'Our first real article', 'slug' => 'our-first-real-article', 'topic' => 'Faith', 'swatch' => 'navy', 'published_at' => now()]);
         $ledger = app(Ledger::class);
         $ledger->move(null, $ledger->treasury(), 500, 'mint', 'Real tokens', 'real-mint', $admin);
@@ -49,7 +57,7 @@ class DemoDataTest extends TestCase
         $demoPictures = collect(Storage::disk('public')->allFiles())->count();
         $this->assertGreaterThan(0, $demoPictures);
 
-        $this->actingAs($admin)->get(route('admin.demo-data'))->assertOk()->assertSee('Demo members')->assertSee('Demo sellers and their shops')->assertSee('Example announcements');
+        $this->actingAs($admin)->get(route('admin.demo-data'))->assertOk()->assertSee('Demo members')->assertSee('Demo sellers and their shops')->assertSee('Example announcements')->assertSee('Demo welfare needs, items and projects');
         $this->delete(route('admin.demo-data.clear'), ['confirm' => 'clear'])->assertSessionHasErrors('confirm');
         $this->delete(route('admin.demo-data.clear'), ['confirm' => 'CLEAR', 'starter' => '1'])->assertSessionHasNoErrors();
 
@@ -63,11 +71,14 @@ class DemoDataTest extends TestCase
         $this->assertSame(0, DB::table('incomes')->count() + DB::table('expenses')->count());
         $this->assertSame(0, DB::table('empowerment_programmes')->count());
         $this->assertSame(0, Announcement::count());
+        $this->assertSame(0, WelfareItem::count() + WelfareProject::count() + WelfareResponse::count());
+        $this->assertSame(0, Testimony::where('category', 'welfare')->count());
         $this->assertSame(0, DB::table('coupons')->where('code', 'DEMO20')->count());
         $this->assertSame(0, Storage::disk('public')->allFiles() === [] ? 0 : count(Storage::disk('public')->allFiles()));
 
         // The church's own is kept.
         $this->assertTrue($admin->fresh() !== null && $real->fresh() !== null && $post->fresh() !== null);
+        $this->assertSame(['Our own real need'], WelfareNeed::pluck('title')->all());
         $this->assertTrue($shared->fresh()?->members()->whereKey($real->id)->exists());
         $this->assertSame(6, Unit::count());
         $this->assertGreaterThan(300, Verse::count());

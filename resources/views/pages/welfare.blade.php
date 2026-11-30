@@ -64,7 +64,7 @@
     {{-- 2. How we help --}}
     @if ($c['how_we_help'])
         <section id="help" class="container section--tight">
-            <div class="section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">HOW WE HELP</span><h2 class="h2">Care for the whole person</h2></div></div>
+            <div class="section-head welfare-section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">HOW WE HELP</span><h2 class="h2">Care for the whole person</h2></div></div>
             <div class="welfare-help">
                 @foreach ($c['how_we_help'] as [$title, $text])
                     <div class="welfare-help__item">
@@ -127,7 +127,7 @@
 
     {{-- 5. Items --}}
     <section id="items" class="container section--tight">
-        <div class="section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">DONATE ITEMS</span><h2 class="h2">Bring something with you</h2></div></div>
+        <div class="section-head welfare-section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">DONATE ITEMS</span><h2 class="h2">Bring something with you</h2></div></div>
         @if ($c['items_intro'])<p class="body-copy welfare-lead">{{ $c['items_intro'] }}</p>@endif
 
         <div class="welfare-items">
@@ -263,7 +263,7 @@
     {{-- 8. Current needs: never anyone's name or story --}}
     @if ($needs->isNotEmpty())
         <section id="needs" class="container section--tight">
-            <div class="section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">CURRENT WELFARE NEEDS</span><h2 class="h2">Where your gift goes now</h2></div></div>
+            <div class="section-head welfare-section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">CURRENT WELFARE NEEDS</span><h2 class="h2">Where your gift goes now</h2></div></div>
             <p class="welfare-note welfare-lead">To protect people's dignity, we never name anyone we're helping.</p>
             <div class="welfare-needs">
                 @foreach ($needs as $need)
@@ -273,6 +273,8 @@
                         @if ($need->target)
                             <div class="progress" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $need->percent() }}"><span style="width: {{ $need->percent() }}%"></span></div>
                             <span class="welfare-need__sum"><strong>{{ $naira($need->raised()) }}</strong> of {{ $naira($need->target) }}</span>
+                        @elseif ($need->raised() > 0)
+                            <span class="welfare-need__sum"><strong>{{ $naira($need->raised()) }}</strong> given so far</span>
                         @endif
                         @if ($need->status === 'open')
                             <a href="{{ $giveUrl($need) }}" class="btn btn--navy btn--md">Give to this</a>
@@ -288,7 +290,7 @@
     {{-- 9. Projects --}}
     @if ($projects->isNotEmpty())
         <section id="projects" class="container section--tight">
-            <div class="section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">OUR PROJECTS</span><h2 class="h2">Outreaches and projects</h2></div></div>
+            <div class="section-head welfare-section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">OUR PROJECTS</span><h2 class="h2">Outreaches and projects</h2></div></div>
             <div class="welfare-projects">
                 @foreach ($projects as $project)
                     <article class="card welfare-project">
@@ -313,7 +315,7 @@
     {{-- 10. Impact and testimonies --}}
     @if ($impact || $testimonies->isNotEmpty())
         <section id="impact" class="container section--tight">
-            <div class="section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">IMPACT &amp; TESTIMONIES</span><h2 class="h2">What God is doing</h2></div></div>
+            <div class="section-head welfare-section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">IMPACT &amp; TESTIMONIES</span><h2 class="h2">What God is doing</h2></div></div>
             @if ($impact)
                 <div class="welfare-impact bg-navy on-dark">
                     @foreach ($impact as $label => $number)
@@ -339,7 +341,7 @@
     {{-- 11. Calendar --}}
     @if ($calendar->isNotEmpty())
         <section id="calendar" class="container section--tight">
-            <div class="section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">WELFARE CALENDAR</span><h2 class="h2">Coming up</h2></div></div>
+            <div class="section-head welfare-section-head"><div class="stack" style="gap: 8px"><span class="eyebrow">WELFARE CALENDAR</span><h2 class="h2">Coming up</h2></div></div>
             <ol class="welfare-calendar card">
                 @foreach ($calendar as $row)
                     <li>
