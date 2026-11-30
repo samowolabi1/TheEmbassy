@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Unit;
 
 use App\Http\Controllers\Controller;
+use App\Models\GalleryItem;
 use App\Models\Service;
 use App\Models\ServiceSetup;
 use App\Models\SetupTask;
@@ -10,6 +11,7 @@ use App\Models\StreamDestination;
 use App\Models\Unit;
 use App\Models\YouTubeConnection;
 use App\Services\YouTube\YouTubeClient;
+use App\Services\YouTube\YouTubeException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -61,18 +63,61 @@ class SetupController extends Controller
     public function update(Request $request, Unit $unit, Service $service): RedirectResponse
     {
         $setup = ServiceSetup::where('service_id', $service->id)->firstOrFail();
+        // A whole YouTube link (what StreamYard gives you) works as well as the bare video ID.
+        if ($request->filled('youtube_video_id') && ($id = GalleryItem::youtubeId((string) $request->input('youtube_video_id')))) {
+            $request->merge(['youtube_video_id' => $id]);
+        }
         $data = $request->validate([
             'stream_title' => ['nullable', 'string', 'max:100'],
             'stream_description' => ['nullable', 'string', 'max:5000'],
             'youtube_video_id' => ['nullable', 'string', 'regex:/^[A-Za-z0-9_-]{6,20}$/'],
             'notes' => ['nullable', 'string', 'max:5000'],
-        ], ['youtube_video_id.regex' => 'Paste just the video ID, e.g. dQw4w9WgXcQ.']);
+        ], ['youtube_video_id.regex' => 'Paste the YouTube link (e.g. https://youtube.com/live/…) or just the video ID.']);
         if ($setup->youtube_managed) {
             unset($data['youtube_video_id']); // the app's own broadcast
         }
         $setup->update($data);
 
         return back()->with('status', 'Saved.');
+    }
+
+    /**
+     * Choose what streams this service. Moving to StreamYard removes the broadcast the app made
+     * on YouTube (StreamYard makes its own), so the channel doesn't end up with two.
+     */
+    public function tool(Request $request, Unit $unit, Service $service, YouTubeClient $youtube): RedirectResponse
+    {
+        $setup = ServiceSetup::where('service_id', $service->id)->firstOrFail();
+        $data = $request->validate(['stream_tool' => ['required', Rule::in(array_keys(ServiceSetup::TOOLS))]]);
+
+        if ($data['stream_tool'] === $setup->stream_tool) {
+            return back();
+        }
+        if ($setup->isLive()) {
+            return back()->withErrors(['youtube' => 'This service is live. End the stream before changing the streaming tool.']);
+        }
+
+        $note = '';
+        if ($data['stream_tool'] === 'streamyard' && $setup->youtube_managed) {
+            abort_if($setup->youtube_status === 'live', 422, 'The broadcast is live. Stop the stream in the encoder first.');
+            $connection = YouTubeConnection::current();
+            try {
+                if ($connection && $connection->isWorking()) {
+                    $youtube->deleteBroadcast($connection, $setup);
+                } else {
+                    $note = ' The broadcast the app made is still on YouTube: delete it in YouTube Studio.';
+                }
+            } catch (YouTubeException $e) {
+                return back()->withErrors(['youtube' => 'Couldn\'t remove the app\'s YouTube broadcast: '.$e->getMessage()]);
+            }
+            $setup->forceFill(['youtube_video_id' => null, 'youtube_managed' => false, 'youtube_status' => null, 'youtube_error' => null]);
+        }
+
+        $setup->forceFill(['stream_tool' => $data['stream_tool']])->save();
+
+        return back()->with('status', $data['stream_tool'] === 'streamyard'
+            ? 'This service streams with StreamYard. Paste StreamYard\'s YouTube link below, then go live on the website.'.$note
+            : 'This service streams with OBS.'.($youtube->configured() && YouTubeConnection::current() ? ' The app will make its YouTube broadcast, or create it now below.' : ''));
     }
 
     public function addTask(Request $request, Unit $unit, Service $service): RedirectResponse

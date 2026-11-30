@@ -355,6 +355,7 @@ Route::middleware(['auth', 'can:media-team,unit'])->prefix('units/{unit}/media')
         Route::post('/equipment/{equipment}/in', [Unit\EquipmentController::class, 'checkIn'])->name('equipment.in');
         Route::post('/issues/{issue}/fixed', [Unit\EquipmentController::class, 'resolve'])->name('equipment.resolve');
         Route::put('/setup/{service}', [Unit\SetupController::class, 'update'])->name('setup.update');
+        Route::put('/setup/{service}/tool', [Unit\SetupController::class, 'tool'])->name('setup.tool');
         Route::post('/setup/{service}/tasks', [Unit\SetupController::class, 'addTask'])->name('setup.tasks.store');
         Route::put('/setup/tasks/{task}', [Unit\SetupController::class, 'assignTask'])->name('setup.tasks.assign');
         Route::post('/setup/{service}/live', [Unit\SetupController::class, 'goLive'])->name('setup.live');
@@ -612,6 +613,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/announcements/{announcement}/send', [Admin\BroadcastController::class, 'create'])->name('announcements.send');
             Route::post('/announcements/{announcement}/send', [Admin\BroadcastController::class, 'store'])->middleware('throttle:10,1')->name('announcements.send.store');
             Route::post('/declarations', [Admin\DeclarationController::class, 'store'])->name('declarations.store');
+            Route::put('/banner', [Admin\BannerController::class, 'update'])->name('banner.update');
             Route::get('/pages/{page}', [Admin\PageContentController::class, 'edit'])->whereIn('page', ['about', 'home'])->name('pages.edit');
             Route::put('/pages/{page}', [Admin\PageContentController::class, 'update'])->whereIn('page', ['about', 'home'])->name('pages.update');
         });

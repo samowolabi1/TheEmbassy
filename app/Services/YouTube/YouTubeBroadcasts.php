@@ -54,7 +54,8 @@ class YouTubeBroadcasts
 
         foreach ($services as $service) {
             $setup = ServiceSetup::forService($service);
-            if ($setup->youtube_video_id || $setup->youtube_error) {
+            // StreamYard makes its own broadcast for these.
+            if ($setup->youtube_video_id || $setup->youtube_error || $setup->usesStreamYard()) {
                 continue;
             }
             try {

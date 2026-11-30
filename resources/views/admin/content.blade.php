@@ -8,6 +8,76 @@
         </div>
     </header>
 
+    <section class="box" id="top-bar">
+        <div class="box__head">
+            <h2>Top bar <x-tip text="The gold bar above the menu on every page of the website. It hides itself when the event is over or the programme closes." /></h2>
+            <span class="pill {{ $bannerNow ? 'pill--ok' : 'pill--draft' }}">{{ $bannerNow ? 'Showing' : 'Hidden' }}</span>
+        </div>
+
+        @if ($bannerNow)
+            <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 18px; border-radius: 14px; background: var(--gold); color: var(--midnight); font-size: 14px; font-weight: 600; margin-bottom: 16px">
+                <span>{{ $bannerNow['text'] }}</span>
+                <span style="font-weight: 800; text-decoration: underline">{{ $bannerNow['cta'] }} →</span>
+            </div>
+        @elseif ($banner['enabled'] && $banner['saved'])
+            <p class="box__note" style="margin-bottom: 16px">It's on, but hidden: what it points to is over, closed or not published. Choose something else below.</p>
+        @endif
+
+        <form method="POST" action="{{ route('admin.banner.update') }}" class="form" style="gap: 14px">
+            @csrf
+            @method('PUT')
+            <label class="login__remember"><input type="checkbox" name="enabled" value="1" @checked(old('enabled', $banner['enabled']))>Show the top bar on the website</label>
+
+            <fieldset class="choice-group">
+                <legend class="field" style="margin-bottom: 8px">WHAT IT POINTS TO</legend>
+                <div class="choices">
+                    @foreach (\App\Support\SiteBanner::SOURCES as $key => $label)
+                        <label class="choice"><input type="radio" name="source" value="{{ $key }}" @checked(old('source', $banner['source']) === $key)><span>{{ $label }}</span></label>
+                    @endforeach
+                </div>
+            </fieldset>
+
+            <div class="row" style="gap: 14px; margin: 0">
+                <label class="field" style="flex: 1 1 280px">EVENT
+                    <select name="event_id">
+                        <option value="">Choose an upcoming event</option>
+                        @foreach ($bannerEvents as $event)
+                            <option value="{{ $event->id }}" @selected((int) old('event_id', $banner['event_id']) === $event->id)>{{ $event->title }} · {{ $event->starts_at->format('D j M') }}</option>
+                        @endforeach
+                    </select>
+                    @error('event_id') <span class="field-error">{{ $message }}</span> @enderror
+                </label>
+                <label class="field" style="flex: 1 1 280px">EMPOWERMENT PROGRAMME
+                    <select name="programme_id">
+                        <option value="">Choose a programme</option>
+                        @foreach ($bannerProgrammes as $programme)
+                            <option value="{{ $programme->id }}" @selected((int) old('programme_id', $banner['programme_id']) === $programme->id)>{{ $programme->title }}{{ $programme->closes_on ? ' · closes '.$programme->closes_on->format('j M') : '' }}</option>
+                        @endforeach
+                    </select>
+                    @error('programme_id') <span class="field-error">{{ $message }}</span> @enderror
+                </label>
+            </div>
+
+            <div class="row" style="gap: 14px; margin: 0">
+                <label class="field" style="flex: 2 1 320px">MESSAGE (OPTIONAL FOR AN EVENT OR PROGRAMME)
+                    <input type="text" name="text" value="{{ old('text', $banner['text']) }}" maxlength="90" placeholder="Leave empty to use the event or programme name">
+                    @error('text') <span class="field-error">{{ $message }}</span> @enderror
+                </label>
+                <label class="field" style="flex: 1 1 180px">BUTTON (OPTIONAL)
+                    <input type="text" name="cta" value="{{ old('cta', $banner['cta']) }}" maxlength="24" placeholder="e.g. Register now">
+                    @error('cta') <span class="field-error">{{ $message }}</span> @enderror
+                </label>
+            </div>
+
+            <label class="field">LINK (ONLY FOR "ANY LINK")
+                <input type="text" name="url" value="{{ old('url', $banner['url']) }}" maxlength="255" placeholder="https://… or /give">
+                @error('url') <span class="field-error">{{ $message }}</span> @enderror
+            </label>
+
+            <button type="submit" class="btn btn--gold" style="align-self: flex-start">Save top bar</button>
+        </form>
+    </section>
+
     <div class="row">
         <section class="box grow" id="new-announcement">
             <h2>New announcement</h2>
