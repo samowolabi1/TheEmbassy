@@ -203,17 +203,19 @@ return [
         'rccg_beliefs' => 'https://www.rccg.org',
     ],
 
-    // Primary navigation. `route` is a named route; `fragment` jumps to a section of that page.
+    // The website menu. `route` is a named route; `fragment` jumps to a section of that page.
+    // 'desktop' => false keeps a link in the phone menu only, so the bar across the top on
+    // computers stays short (the footer links to everything).
     'nav' => [
         ['id' => 'home', 'label' => 'Home', 'route' => 'home'],
         ['id' => 'about', 'label' => 'About', 'route' => 'about'],
-        ['id' => 'watch', 'label' => 'Watch', 'route' => 'watch'],
+        ['id' => 'watch', 'label' => 'Watch', 'route' => 'watch', 'desktop' => false],
         ['id' => 'blog', 'label' => 'Blog', 'route' => 'blog.index'],
         ['id' => 'events', 'label' => 'Events', 'route' => 'events'],
-        ['id' => 'gallery', 'label' => 'Gallery', 'route' => 'gallery.index'],
+        ['id' => 'gallery', 'label' => 'Gallery', 'route' => 'gallery.index', 'desktop' => false],
         ['id' => 'market', 'label' => $marketName, 'route' => 'market.index'],
         ['id' => 'welfare', 'label' => 'Welfare', 'route' => 'welfare'],
-        ['id' => 'prayer', 'label' => 'Prayer', 'route' => 'home', 'fragment' => 'prayer'],
+        ['id' => 'prayer', 'label' => 'Prayer', 'route' => 'home', 'fragment' => 'prayer', 'desktop' => false],
     ],
 
     // Shown in the gold bar above the header. Set to null to hide it.

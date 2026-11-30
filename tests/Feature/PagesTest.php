@@ -61,9 +61,9 @@ class PagesTest extends TestCase
 
     public function test_current_page_is_marked_in_the_navigation(): void
     {
-        $html = $this->get('/watch')->getContent();
+        $html = $this->get('/blog')->getContent();
 
-        $this->assertMatchesRegularExpression('#href="[^"]*/watch"\s+aria-current="page"\s*>Watch</a>#', $html);
+        $this->assertMatchesRegularExpression('#href="[^"]*/blog"\s+aria-current="page"\s*>Blog</a>#', $html);
         $this->assertDoesNotMatchRegularExpression('#aria-current="page"\s*>Home</a>#', $html);
     }
 
@@ -96,5 +96,18 @@ class PagesTest extends TestCase
     public function test_home_works_with_no_announcements_or_declaration(): void
     {
         $this->get('/')->assertOk()->assertSee('No announcements right now.')->assertDontSee('Say it out loud this week.');
+    }
+
+    public function test_the_computer_menu_is_short_and_the_phone_menu_has_everything(): void
+    {
+        $html = $this->get('/blog')->getContent();
+        preg_match('#<nav class="nav-desktop".*?</nav>#s', $html, $desktop);
+        preg_match('#<nav id="mobile-nav".*?</nav>#s', $html, $phone);
+
+        foreach (['Watch', 'Gallery', 'Prayer'] as $label) {
+            $this->assertStringNotContainsString('>'.$label.'</a>', $desktop[0]);
+            $this->assertStringContainsString($label, $phone[0]);
+        }
+        $this->assertStringContainsString('>Welfare</a>', $desktop[0]);
     }
 }

@@ -30,7 +30,7 @@
             </a>
 
             <nav class="nav-desktop" aria-label="Primary">
-                @foreach ($nav as $link)
+                @foreach ($nav->reject(fn ($l) => ($l['desktop'] ?? true) === false) as $link)
                     <a href="{{ $link['href'] }}" @if ($link['id'] === $active) aria-current="page" @endif>{{ $link['label'] }}</a>
                 @endforeach
             </nav>
