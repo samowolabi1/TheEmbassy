@@ -115,6 +115,11 @@
   padding: 0 20px;
   font-size: 14px;
 }
+.head__events {
+  display: none;
+  gap: 8px;
+  padding: 0 18px;
+}
 
 .burger {
   display: none;
@@ -190,9 +195,22 @@
     display: none !important;
   }
 }
+.nav-mobile > a.nav-mobile__give {
+  display: none;
+}
 @media (max-width: 640px) {
+  .nav-mobile > a.nav-mobile__give {
+    display: flex;
+  }
   .head__login {
     display: none;
+  }
+  /* Phones: Events instead of Give (Give is in the menu). */
+  .head__give {
+    display: none;
+  }
+  .head__events {
+    display: inline-flex;
   }
   .head__inner {
     padding: 10px 16px;

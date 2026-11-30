@@ -21,6 +21,7 @@
                     <span class="list-item__meta">{{ $s->starts_at?->format('l j M, g:i A') ?? $s->held_on->format('l j M') }}</span>
                 </span>
                 @if ($s->setup)
+                    @if ($s->setup->usesStreamYard())<span class="pill pill--info">StreamYard</span>@endif
                     @if ($s->setup->youtube_managed)<span class="pill pill--info">YouTube {{ $s->setup->youtube_status }}</span>@elseif ($s->setup->youtube_error)<span class="pill pill--warn">YouTube problem</span>@endif
                     <span class="pill {{ $s->setup->done_count === $s->setup->tasks_count && $s->setup->tasks_count ? 'pill--ok' : 'pill--info' }}">{{ $s->setup->done_count }}/{{ $s->setup->tasks_count }} ready</span>
                     @if ($s->setup->isLive())<span class="pill pill--warn">Live</span>@endif

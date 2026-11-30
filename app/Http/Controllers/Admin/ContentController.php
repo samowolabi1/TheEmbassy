@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use App\Models\Declaration;
+use App\Models\EmpowermentProgramme;
+use App\Models\Event;
+use App\Support\SiteBanner;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ContentController extends Controller
 {
     /**
-     * Announcements and the weekly declaration in one place.
+     * Announcements, the weekly declaration and the top bar in one place.
      */
     public function __invoke(Request $request): View
     {
@@ -43,6 +46,12 @@ class ContentController extends Controller
             'declaration' => $declaration,
             'recentDeclarations' => Declaration::latest('week_of')->take(6)->get(),
             'thisWeek' => $thisWeek,
+            'banner' => SiteBanner::settings(),
+            'bannerNow' => SiteBanner::current(),
+            'bannerEvents' => Event::query()->upcoming()->get(['id', 'title', 'starts_at']),
+            'bannerProgrammes' => EmpowermentProgramme::where('is_published', true)
+                ->where(fn ($q) => $q->whereNull('closes_on')->orWhere('closes_on', '>=', today()))
+                ->latest('opens_on')->get(['id', 'title', 'opens_on', 'closes_on']),
         ]);
     }
 }

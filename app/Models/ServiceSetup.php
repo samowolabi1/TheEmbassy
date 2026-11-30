@@ -8,12 +8,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * The media unit's plan for a service: the setup checklist, stream title and description, and
- * the YouTube video shown on the Watch page.
+ * The media unit's plan for a service: the setup checklist, stream title and description, the
+ * tool that streams it, and the YouTube video shown on the Watch page.
  */
-#[Fillable(['service_id', 'stream_title', 'stream_description', 'youtube_video_id', 'notes'])]
+#[Fillable(['service_id', 'stream_title', 'stream_description', 'stream_tool', 'youtube_video_id', 'notes'])]
 class ServiceSetup extends Model
 {
+    /**
+     * OBS (or vMix, or an encoder): the app makes the YouTube broadcast and keeps the stream key.
+     * StreamYard: StreamYard makes the broadcast, and the team pastes its YouTube link here.
+     */
+    public const TOOLS = ['obs' => 'OBS', 'streamyard' => 'StreamYard'];
+
+    public function usesStreamYard(): bool
+    {
+        return $this->stream_tool === 'streamyard';
+    }
+
     /**
      * Get the attributes that should be cast.
      *

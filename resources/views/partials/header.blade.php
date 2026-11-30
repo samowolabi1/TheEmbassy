@@ -6,7 +6,7 @@
             ...$l,
             'href' => route($l['route']).(isset($l['fragment']) ? '#'.$l['fragment'] : ''),
         ]);
-    $banner = config('church.banner');
+    $banner = \App\Support\SiteBanner::current();
 @endphp
 
 <div class="site-header">
@@ -14,7 +14,7 @@
         <div class="banner">
             <div class="banner__inner">
                 <span class="banner__text"><span class="banner__new">NEW</span>{{ $banner['text'] }}</span>
-                <a href="{{ route($banner['route']) }}" class="banner__cta">{{ $banner['cta'] }} →</a>
+                <a href="{{ $banner['href'] }}" class="banner__cta">{{ $banner['cta'] }} →</a>
             </div>
         </div>
     @endif
@@ -37,7 +37,9 @@
 
             <div class="head__actions">
                 <a class="btn btn--outline head__btn head__login" href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? 'My account' : 'Log in' }}</a>
-                <a class="btn btn--navy head__btn" href="{{ route('give') }}">Give</a>
+                <a class="btn btn--navy head__btn head__give" href="{{ route('give') }}">Give</a>
+                {{-- Phones: Events takes Give's place; Give moves into the menu. --}}
+                <a class="btn btn--navy head__btn head__events" href="{{ route('events') }}" @if ($active === 'events') aria-current="page" @endif><x-icon name="calendar" :size="18" />Events</a>
                 <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-menu-toggle>
                     <span data-icon-open><x-icon name="menu" :size="22" /></span>
                     <span data-icon-close hidden><x-icon name="close" :size="22" /></span>
@@ -52,6 +54,10 @@
                     <x-icon name="chevron-right" :size="18" />
                 </a>
             @endforeach
+            <a href="{{ route('give') }}" class="nav-mobile__give" @if ($active === 'give') aria-current="page" @endif>
+                Give
+                <x-icon name="chevron-right" :size="18" />
+            </a>
             <div class="nav-mobile__actions">
                 <a class="btn btn--outline" href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? 'My account' : 'Log in' }}</a>
                 <a class="btn btn--gold" href="{{ route('watch') }}">Watch live</a>

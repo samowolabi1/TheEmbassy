@@ -65,8 +65,37 @@
         </section>
 
         <section class="box side-col">
-            @if ($youtube)
-                <h2>YouTube broadcast</h2>
+            <h2>Streaming with</h2>
+            @if ($canLead)
+                <form method="POST" action="{{ route('unit.setup.tool', [$unit, $service]) }}" class="stack" style="gap: 10px"
+                      @if ($setup->youtube_managed) data-confirm="Switching to StreamYard removes the YouTube broadcast the app made for this service (StreamYard makes its own). Continue?" @endif>
+                    @csrf
+                    @method('PUT')
+                    <fieldset class="choice-group">
+                        <legend class="sr-only">Streaming tool</legend>
+                        <div class="choices">
+                            @foreach (\App\Models\ServiceSetup::TOOLS as $key => $label)
+                                <label class="choice"><input type="radio" name="stream_tool" value="{{ $key }}" @checked($setup->stream_tool === $key) @disabled($setup->isLive()) onchange="this.form.requestSubmit()"><span>{{ $label }}</span></label>
+                            @endforeach
+                        </div>
+                    </fieldset>
+                    <noscript><button type="submit" class="btn btn--ghost btn--xs">Save</button></noscript>
+                </form>
+            @else
+                <p style="margin: 0; font-size: 14px"><strong>{{ \App\Models\ServiceSetup::TOOLS[$setup->stream_tool] ?? 'OBS' }}</strong></p>
+            @endif
+            @if ($setup->usesStreamYard())
+                <ol class="box__note" style="margin: 0; padding-left: 18px; display: grid; gap: 4px">
+                    <li>In StreamYard, create the broadcast to the church's YouTube channel.</li>
+                    <li>Copy the broadcast's YouTube link and paste it below. Save.</li>
+                    <li>When you start in StreamYard, press <strong>Go live on the website</strong>.</li>
+                </ol>
+            @else
+                <span class="box__note" style="margin: 0">OBS, vMix or an encoder, with the stream key below.</span>
+            @endif
+
+            @if ($youtube && ! $setup->usesStreamYard())
+                <h2 style="margin-top: 8px">YouTube broadcast</h2>
                 @if ($setup->youtube_managed)
                     <p style="margin: 0; font-size: 14px">
                         <span class="pill {{ $setup->youtube_status === 'live' ? 'pill--warn' : ($setup->youtube_status === 'complete' ? 'pill--draft' : 'pill--ok') }}">{{ ['created' => 'Scheduled', 'ready' => 'Ready', 'testing' => 'Testing', 'live' => '● Live', 'complete' => 'Finished', 'revoked' => 'Removed'][$setup->youtube_status] ?? ucfirst((string) $setup->youtube_status) }}</span>
@@ -110,9 +139,9 @@
                     @method('PUT')
                     <label class="field">Title <input type="text" name="stream_title" value="{{ $setup->stream_title }}" maxlength="100"></label>
                     <label class="field">Description <textarea name="stream_description" maxlength="5000" style="height: 110px">{{ $setup->stream_description }}</textarea></label>
-                    <label class="field">YouTube video ID
-                        <input type="text" name="youtube_video_id" value="{{ $setup->youtube_video_id }}" maxlength="20" placeholder="From the live stream's link" @readonly($setup->youtube_managed)>
-                        <span class="field__hint">Shown in the Watch page player when you go live.</span>
+                    <label class="field">{{ $setup->usesStreamYard() ? 'StreamYard\'s YouTube link' : 'YouTube video ID' }}
+                        <input type="text" name="youtube_video_id" value="{{ $setup->youtube_video_id }}" maxlength="200" placeholder="{{ $setup->usesStreamYard() ? 'https://youtube.com/live/…' : 'From the live stream\'s link' }}" @readonly($setup->youtube_managed)>
+                        <span class="field__hint">Paste the link or just the video ID. Shown in the Watch page player when you go live.</span>
                     </label>
                     <label class="field">Notes for the team <textarea name="notes" maxlength="5000" style="height: 80px">{{ $setup->notes }}</textarea></label>
                     <button type="submit" class="btn btn--navy">Save</button>
@@ -130,7 +159,7 @@
                 @endforeach
             @endif
 
-            @if ($canLead && $destinations->isNotEmpty())
+            @if ($canLead && $destinations->isNotEmpty() && ! $setup->usesStreamYard())
                 <h2 style="margin-top: 8px">Streaming to</h2>
                 @foreach ($destinations as $d)
                     <span style="font-size: 14px">{{ $d->label }} · <a href="{{ route('unit.streams.key', [$unit, $d]) }}" target="_blank" rel="noopener">key</a></span>
