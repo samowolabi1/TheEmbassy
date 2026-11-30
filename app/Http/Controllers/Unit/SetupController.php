@@ -99,7 +99,9 @@ class SetupController extends Controller
 
         $note = '';
         if ($data['stream_tool'] === 'streamyard' && $setup->youtube_managed) {
-            abort_if($setup->youtube_status === 'live', 422, 'The broadcast is live. Stop the stream in the encoder first.');
+            if ($setup->youtube_status === 'live') {
+                return back()->withErrors(['youtube' => 'The broadcast is live. Stop the stream in the encoder first.']);
+            }
             $connection = YouTubeConnection::current();
             try {
                 if ($connection && $connection->isWorking()) {

@@ -93,7 +93,7 @@ class WelfarePage
             $items->push(['date' => $p->starts_on, 'title' => $p->title, 'detail' => $p->when(), 'url' => '#projects']);
         }
         foreach (WelfarePackage::where('is_published', true)->where('closes_at', '>=', now())->get() as $pkg) {
-            $items->push(['date' => $pkg->opens_at ?? now(), 'title' => $pkg->title, 'detail' => 'Members apply in their account until '.$pkg->closes_at->format('j M'), 'url' => route('account.welfare')]);
+            $items->push(['date' => $pkg->opens_at ?? now(), 'title' => $pkg->title, 'detail' => 'Members apply in their account until '.$pkg->closes_at->format('j M'), 'url' => route('welfare').'#request']);
         }
         foreach (Event::where('is_published', true)->where('starts_at', '>=', now())
             ->where(fn ($q) => $q->where('tag', 'like', '%welfare%')->orWhere('tag', 'like', '%outreach%')->orWhere('title', 'like', '%welfare%'))->get() as $e) {

@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\PageContent;
 use App\Models\Testimony;
 use App\Models\Unit;
+use App\Models\User;
 use App\Models\WelfareItem;
 use App\Models\WelfareNeed;
 use App\Models\WelfareProject;
@@ -60,6 +61,14 @@ class WelfarePageTest extends TestCase
             ->assertSee('Send to welfare');
 
         $this->get(route('home'))->assertSee(route('welfare'));
+        $this->get(route('sitemap'))->assertSee(route('welfare'));
+    }
+
+    public function test_staff_without_a_membership_are_not_sent_to_a_missing_page(): void
+    {
+        $this->actingAs(User::factory()->staff('office')->create())->get(route('welfare'))->assertOk()
+            ->assertDontSee(route('account.welfare'))
+            ->assertSee('Talk to us');
     }
 
     public function test_members_are_sent_to_their_account_to_ask_privately(): void

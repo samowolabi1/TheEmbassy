@@ -24,7 +24,7 @@ class BannerController extends Controller
             'programme_id' => [Rule::requiredIf($on && $request->input('source') === 'empowerment'), 'nullable', 'integer', 'exists:empowerment_programmes,id'],
             'text' => [Rule::requiredIf($on && $request->input('source') === 'custom'), 'nullable', 'string', 'max:90'],
             'cta' => ['nullable', 'string', 'max:24'],
-            'url' => [Rule::requiredIf($on && $request->input('source') === 'custom'), 'nullable', 'string', 'max:255', 'regex:#^(https?://|/)#'],
+            'url' => [Rule::requiredIf($on && $request->input('source') === 'custom'), 'nullable', 'string', 'max:255', 'regex:#^(https?://|/(?!/))#'],
         ], [
             'event_id.required' => 'Choose the event.',
             'programme_id.required' => 'Choose the empowerment programme.',

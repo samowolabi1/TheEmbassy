@@ -98,7 +98,8 @@
                 @if ($isMember)
                     <a href="{{ route('account.welfare') }}" class="btn btn--navy">Ask for help</a>
                 @elseif (auth()->check())
-                    <a href="{{ route('account.welfare') }}" class="btn btn--navy">Go to my account</a>
+                    {{-- A staff login without a membership has no welfare page of its own. --}}
+                    <a href="#contact" class="btn btn--navy">Talk to us</a>
                 @else
                     <a href="{{ route('login') }}" class="btn btn--navy">Sign in to ask</a>
                     <a href="#contact" class="btn btn--outline-ink">Talk to us</a>

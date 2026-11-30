@@ -14,7 +14,7 @@ class SitemapController extends Controller
      */
     public function __invoke(): Response
     {
-        $urls = collect(['home', 'about', 'watch', 'blog.index', 'events', 'gallery.index', 'give', 'market.index', 'notices.index', 'contact'])
+        $urls = collect(['home', 'about', 'watch', 'blog.index', 'events', 'gallery.index', 'give', 'market.index', 'notices.index', 'welfare', 'testimonies.index', 'empowerment.index', 'contact'])
             ->map(fn ($name) => ['loc' => route($name), 'lastmod' => null]);
 
         $urls = $urls
