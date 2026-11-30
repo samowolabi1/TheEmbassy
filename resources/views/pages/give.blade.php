@@ -49,11 +49,15 @@
                     <legend class="give-label">DONATE TOWARDS</legend>
                     <div class="funds">
                         @foreach ($funds as $fund)
-                            <label class="fund"><input type="radio" name="fund" value="{{ $fund->id }}" @checked((int) old('fund', $funds->first()->id) === $fund->id) @if ($appeal?->is($fund)) data-appeal-fund @endif><span>{{ $fund->name }}</span></label>
+                            <label class="fund"><input type="radio" name="fund" value="{{ $fund->id }}" @checked((int) old('fund', $picked?->id) === $fund->id) @if ($appeal?->is($fund)) data-appeal-fund @endif><span>{{ $fund->name }}</span></label>
                         @endforeach
                     </div>
                 </fieldset>
 
+                @if ($need)
+                    <input type="hidden" name="need" value="{{ $need->id }}">
+                    <p class="give-need">For the welfare need: <strong>{{ $need->title }}</strong></p>
+                @endif
                 <label class="field give-email">EMAIL FOR YOUR RECEIPT
                     <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" required placeholder="you@example.com" autocomplete="email">
                 </label>

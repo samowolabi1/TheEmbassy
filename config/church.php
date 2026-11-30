@@ -212,6 +212,7 @@ return [
         ['id' => 'events', 'label' => 'Events', 'route' => 'events'],
         ['id' => 'gallery', 'label' => 'Gallery', 'route' => 'gallery.index'],
         ['id' => 'market', 'label' => $marketName, 'route' => 'market.index'],
+        ['id' => 'welfare', 'label' => 'Welfare', 'route' => 'welfare'],
         ['id' => 'prayer', 'label' => 'Prayer', 'route' => 'home', 'fragment' => 'prayer'],
     ],
 

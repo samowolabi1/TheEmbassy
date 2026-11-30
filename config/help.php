@@ -155,6 +155,8 @@ return [
             'faqs' => [
                 ['Who approves welfare support?', 'The welfare head approves amounts up to the limit set in Settings & roles; larger amounts go to the pastor.'],
                 ['How do members ask for help?', 'From Welfare in their account, or the welfare unit opens a case for them.'],
+                ['Who runs the public Welfare page?', 'The welfare HOD and assistant, from "Welfare page" in their unit area: the page words, current needs, the items wishlist and projects. What people send from it is under "Offers & messages".'],
+                ['Does the Welfare page show who was helped?', 'No. Needs are described without names, impact shows totals only, and testimonies appear only if the member chose the welfare kind and agreed to share publicly.'],
             ],
         ],
 

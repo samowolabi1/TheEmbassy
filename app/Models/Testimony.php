@@ -20,6 +20,7 @@ class Testimony extends Model
     public const CATEGORIES = [
         'healing' => 'Healing',
         'provision' => 'Provision',
+        'welfare' => 'Help from the welfare team',
         'breakthrough' => 'Breakthrough',
         'salvation' => 'Salvation',
         'deliverance' => 'Deliverance',

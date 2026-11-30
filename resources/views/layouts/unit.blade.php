@@ -15,6 +15,8 @@
         $nav[] = ['id' => 'welfare', 'label' => 'Welfare cases', 'route' => 'unit.welfare.index'];
         $nav[] = ['id' => 'packages', 'label' => 'Welfare packages', 'route' => 'unit.welfare.packages.index'];
         $nav[] = ['id' => 'celebrations', 'label' => 'Celebrations', 'route' => 'unit.welfare.celebrations'];
+        $nav[] = ['id' => 'welfare-page', 'label' => 'Welfare page', 'route' => 'unit.welfare.page'];
+        $nav[] = ['id' => 'welfare-responses', 'label' => 'Offers & messages', 'route' => 'unit.welfare.responses', 'badge' => \App\Models\WelfareResponse::where('status', 'new')->count() ?: null];
     }
     if ($unit->isMedia() && $user->can('media-team', $unit)) {
         $nav[] = ['id' => 'equipment', 'label' => 'Equipment', 'route' => 'unit.equipment.index'];

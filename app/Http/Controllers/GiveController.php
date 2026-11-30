@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BankAccount;
 use App\Models\Fund;
 use App\Models\Gift;
+use App\Models\WelfareNeed;
 use App\Services\Payments\Payments;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,8 +28,13 @@ class GiveController extends Controller
         $donationFunds = $funds->where('online', true)->values();
         $appeal = $donationFunds->first(fn (Fund $f) => $f->target);
         $accounts = BankAccount::active()->get();
+        // Coming from the Welfare page: that fund ready picked, and the need it's for.
+        $picked = $donationFunds->firstWhere('id', (int) $request->query('fund')) ?? $donationFunds->first();
+        $need = $request->filled('need') ? WelfareNeed::where('status', 'open')->find((int) $request->query('need')) : null;
 
         return view('pages.give', [
+            'picked' => $picked,
+            'need' => $need,
             'presets' => [5000, 10000, 20000, 50000],
             'defaultAmount' => 10000,
             'funds' => $donationFunds,
@@ -53,7 +59,9 @@ class GiveController extends Controller
             'fund' => ['required', Rule::exists('funds', 'id')->where('is_active', true)->where('online', true)],
             'email' => ['required', 'email', 'max:255'],
             'name' => ['nullable', 'string', 'max:100'],
+            'need' => ['nullable', 'integer', Rule::exists('welfare_needs', 'id')->where('status', 'open')],
         ], [
+            'need.*' => 'That welfare need has just been met or closed. Your gift can still go to welfare in general.',
             'amount.min' => 'Please enter an amount of at least ₦'.number_format(config('finance.min_gift')).'.',
             'fund.*' => 'Choose a donation to give towards. Tithes and offerings are by bank transfer.',
         ]);
@@ -65,6 +73,7 @@ class GiveController extends Controller
         $member = $request->user()?->member;
         $gift = Gift::create([
             'fund_id' => $data['fund'],
+            'welfare_need_id' => $data['need'] ?? null,
             'member_id' => $member?->id,
             'name' => ($data['name'] ?? null) ?: ($member?->name ?? 'Guest giver'),
             'email' => $data['email'],

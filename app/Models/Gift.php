@@ -21,7 +21,7 @@ use Throwable;
 /**
  * A gift to a fund: given online through Paystack, or counted at church and recorded by staff.
  */
-#[Fillable(['fund_id', 'member_id', 'name', 'email', 'amount', 'method', 'given_on', 'counted_by', 'notes'])]
+#[Fillable(['fund_id', 'welfare_need_id', 'member_id', 'name', 'email', 'amount', 'method', 'given_on', 'counted_by', 'notes'])]
 class Gift extends Model implements Payable
 {
     use HasFactory, HasPayments;

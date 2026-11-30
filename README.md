@@ -12,6 +12,7 @@ The public website, built with [Laravel](https://laravel.com) 13 from the "RCCG 
 | `/blog` | Featured article, then articles by topic and search (`/blog?topic=Faith`, `/blog?q=money`), nine to a page; `/blog/{slug}` for each article and `/blog/feed` for RSS |
 | `/gallery` | Photo and video albums by year; `/gallery/{album}` opens a full-screen viewer with swipe, download and a shareable link to each photo |
 | `/events` | Featured event with countdown, monthly calendar, regular gatherings; `/events/{slug}` for RSVPs and tickets |
+| `/welfare` | The Welfare page: about the unit, how it helps and decides, asking for help (members only, privately from their account), giving to welfare or to a current need, an items wishlist, becoming a partner, volunteering, projects, impact and testimonies, the welfare calendar, and a message form |
 | `/give` | Tithes and offerings by bank transfer (the church's accounts in each currency), donations by transfer or online through Paystack, appeal progress |
 | `/market` | The member marketplace for products and services; `/market/open-a-shop` to apply |
 | `/notices` | Paid notice board for other churches and businesses; `/notices/advertise` to place one |
@@ -251,6 +252,16 @@ The welfare unit's HOD and assistant (and pastors) run a confidential case desk:
 - **Payments** are recorded against the case (transfer, cash, paid directly to a hospital or school, items bought), can't exceed what was approved, and each one is added to the church's approved expenses as "Welfare support, case WF-…". The month's giving is shown against an optional welfare budget.
 - **Case log**: calls, visits, support and notes, with a next check-in date; the "Due a check-in" tab lists cases to follow up. Case workers (welfare unit members) log their visits from their account page.
 - **Celebrations**: birthdays and wedding anniversaries in the next 30 days, with a WhatsApp greeting to send.
+- **The Welfare page** (`/welfare`, in the website menu and the footer): the HOD runs it from "Welfare page" in the unit area.
+  - **Page words**: the headline, verse, about, "How we help" (up to 12), how help is decided, what items are and aren't accepted and where to bring them, ways to volunteer, contact details, and which donation fund gifts go to (by default a donation fund with "welfare" in its name).
+  - **Current needs** are described without names. Each has a target and a progress bar; online gifts made from its Give button are linked to it, and cash or transfers are added by hand. A need someone gave to is closed rather than deleted.
+  - **Items wishlist**: what's needed and how many. People promise what they'll bring; promised items come off "still needed" straight away, and when the HOD marks them received the giver is thanked by email and WhatsApp.
+  - **Projects** (outreaches and drives) with a photo, dates, status and a link to a gallery album.
+  - **Partners and volunteers** fill in a short form. Partners are never charged automatically: the team agrees how they'll give.
+  - **Impact** shows this year's real numbers (requests answered, packages collected, items given, volunteers serving), and only those above zero. **Testimonies** are members' published testimonies in the "Help from the welfare team" kind that they chose to share publicly.
+  - **Welfare calendar**: projects, open welfare packages and upcoming events tagged or titled welfare or outreach.
+  - **Offers & messages**: everything sent from the page (item promises, partners, volunteers, messages) lands here with a status, and the HOD and assistant get a push notification and an email.
+  - Asking for help stays private: the page sends members to account › Welfare and never shows who has been helped.
 
 ### Media
 
