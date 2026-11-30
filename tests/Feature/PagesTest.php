@@ -98,7 +98,7 @@ class PagesTest extends TestCase
         $this->get('/')->assertOk()->assertSee('No announcements right now.')->assertDontSee('Say it out loud this week.');
     }
 
-    public function test_the_computer_menu_is_short_and_the_phone_menu_has_everything(): void
+    public function test_the_menu_leaves_out_watch_gallery_and_prayer(): void
     {
         $html = $this->get('/blog')->getContent();
         preg_match('#<nav class="nav-desktop".*?</nav>#s', $html, $desktop);
@@ -106,8 +106,12 @@ class PagesTest extends TestCase
 
         foreach (['Watch', 'Gallery', 'Prayer'] as $label) {
             $this->assertStringNotContainsString('>'.$label.'</a>', $desktop[0]);
-            $this->assertStringContainsString($label, $phone[0]);
+            $this->assertDoesNotMatchRegularExpression('#>\s*'.$label.'\s*<svg#', $phone[0]);
         }
         $this->assertStringContainsString('>Welfare</a>', $desktop[0]);
+        $this->assertMatchesRegularExpression('#>\s*Welfare\s*<svg#', $phone[0]);
+        // Still reachable from the footer.
+        $this->assertStringContainsString(route('watch'), $html);
+        $this->assertStringContainsString(route('gallery.index'), $html);
     }
 }
