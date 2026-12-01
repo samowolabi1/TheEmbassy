@@ -20,6 +20,9 @@ use App\Models\Suggestion;
 use App\Models\Testimony;
 use App\Models\TicketOrder;
 use App\Models\TokenTransfer;
+use App\Models\TrainingClass;
+use App\Models\TrainingEnrolment;
+use App\Models\TrainingSession;
 use App\Models\Unit;
 use App\Models\UnitMeeting;
 use App\Models\VendorSubscription;
@@ -49,6 +52,7 @@ class Reports
             'giving' => ['title' => 'Giving', 'about' => 'Every gift in the dates chosen, by fund and method, with totals. For the pastor in charge only.', 'giving' => true],
             'finance' => ['title' => 'Income & expenses', 'about' => 'Income received and money spent, by category, with the balance for the dates chosen.'],
             'empowerment' => ['title' => 'Youth empowerment', 'about' => 'Applications in the dates chosen, by programme, choice, status, gender and age, with every applicant.'],
+            'training' => ['title' => 'Training classes', 'about' => 'Each class that met in the dates chosen, with its sessions, how many came, and every student\'s attendance and result.'],
             'welfare' => ['title' => 'Welfare', 'about' => 'Welfare cases raised and amounts approved, and applications for welfare packages.'],
             'market' => ['title' => 'Tribe Market', 'about' => 'Shops, and seller subscriptions paid in the dates chosen.'],
             'events' => ['title' => 'Events & tickets', 'about' => 'Events in the dates chosen with tickets sold, money taken and check-ins, and every confirmed order.'],
@@ -405,6 +409,65 @@ class Reports
                 })->all()],
             ['name' => 'Orders', 'columns' => [['Confirmed', 'date'], ['Event'], ['Code'], ['Name'], ['Email'], ['Phone'], ['Tickets', 'int'], ['Checked in', 'int'], ['Total', 'money']],
                 'rows' => $orders->map(fn (TicketOrder $o) => [$o->confirmed_at?->toDateString(), $o->event?->title, $o->code, $o->name, $o->email, $o->phone, $o->tickets->count(), $o->tickets->whereNotNull('checked_in_at')->count(), $naira($o->total)])->all()],
+        ];
+    }
+
+    // ---------------------------------------------------------------- Training classes
+
+    private function training(Carbon $from, Carbon $to): array
+    {
+        // Sessions that went ahead in the dates chosen (none from the future).
+        $end = $to->copy()->min(now());
+        $sessions = TrainingSession::where('cancelled', false)->whereBetween('starts_at', [$from, $end])
+            ->withCount('present')->with('trainingClass.course')->orderBy('starts_at')->get();
+        $classes = TrainingClass::whereIn('id', $sessions->pluck('training_class_id')->unique())->with(['course', 'teachers'])->orderBy('starts_on')->get();
+        $byClass = $sessions->groupBy('training_class_id');
+        $present = DB::table('training_attendance')->whereIn('training_session_id', $sessions->pluck('id'))
+            ->select('training_session_id', 'member_id')->get()->groupBy('member_id');
+        $enrolments = TrainingEnrolment::whereIn('training_class_id', $classes->pluck('id'))->where('status', '!=', TrainingEnrolment::WITHDRAWN)
+            ->with('member')->get()->sortBy(fn ($e) => [$e->training_class_id, $e->member?->name])->values();
+
+        $rate = function (TrainingEnrolment $e) use ($byClass, $present): array {
+            $held = $byClass->get($e->training_class_id, collect())->pluck('id');
+            $came = $present->get($e->member_id, collect())->whereIn('training_session_id', $held)->count();
+
+            return [$came, $held->count(), $held->count() ? $came / $held->count() : null];
+        };
+        $rates = $enrolments->map(fn ($e) => $rate($e)[2])->filter(fn ($r) => $r !== null);
+
+        return [
+            ['name' => 'Summary', 'pairs' => [
+                ['Classes that met', $classes->count()],
+                ['Sessions held', $sessions->count()],
+                ['Students in those classes', $enrolments->count()],
+                ['Average attendance', $rates->isNotEmpty() ? $rates->avg() : null, 'percent'],
+                ['Students at every session', $enrolments->filter(fn ($e) => ($r = $rate($e)) && $r[1] > 0 && $r[0] === $r[1])->count()],
+                ['Students at fewer than half', $enrolments->filter(fn ($e) => ($r = $rate($e)) && $r[1] > 0 && $r[1] > $r[0] * 2)->count()],
+                ['', ''],
+                ['Results recorded in these dates', ''],
+                ['Passed', TrainingEnrolment::where('status', TrainingEnrolment::PASSED)->whereBetween('decided_at', [$from, $to])->count()],
+                ['Not passed yet', TrainingEnrolment::where('status', TrainingEnrolment::NOT_PASSED)->whereBetween('decided_at', [$from, $to])->count()],
+            ]],
+            ['name' => 'Classes', 'columns' => [['Class'], ['Course'], ['Status'], ['Starts', 'date'], ['Ends', 'date'], ['Teachers'], ['Students', 'int'], ['Sessions held', 'int'], ['Average at a session', 'int'], ['Average attendance', 'percent'], ['Passed', 'int'], ['Not passed yet', 'int']],
+                'rows' => $classes->map(function (TrainingClass $c) use ($byClass, $enrolments, $rate) {
+                    $mine = $enrolments->where('training_class_id', $c->id);
+                    $held = $byClass->get($c->id, collect());
+                    $classRates = $mine->map(fn ($e) => $rate($e)[2])->filter(fn ($r) => $r !== null);
+
+                    return [$c->title, $c->course->name, TrainingClass::STATUSES[$c->status] ?? $c->status, $c->starts_on->toDateString(), $c->ends_on?->toDateString(),
+                        $c->teachers->pluck('name')->join(', '), $mine->count(), $held->count(), $held->count() ? (int) round($held->avg('present_count')) : 0,
+                        $classRates->isNotEmpty() ? $classRates->avg() : null, $mine->where('status', TrainingEnrolment::PASSED)->count(), $mine->where('status', TrainingEnrolment::NOT_PASSED)->count()];
+                })->all()],
+            ['name' => 'Sessions', 'columns' => [['Date', 'date'], ['Time'], ['Class'], ['Topic'], ['Present', 'int'], ['In the class', 'int']],
+                'rows' => $sessions->map(fn (TrainingSession $s) => [$s->starts_at->toDateString(), $s->starts_at->format('g:i A'), $s->trainingClass->title, $s->topic, $s->present_count,
+                    $enrolments->where('training_class_id', $s->training_class_id)->count()])->all()],
+            ['name' => 'Students', 'columns' => [['Class'], ['Name'], ['Phone'], ['Sessions attended', 'int'], ['Sessions held', 'int'], ['Attendance', 'percent'], ['Result'], ['Result recorded', 'date'], ['Note']],
+                'rows' => $enrolments->map(function (TrainingEnrolment $e) use ($classes, $rate) {
+                    [$came, $held, $pct] = $rate($e);
+
+                    return [$classes->firstWhere('id', $e->training_class_id)?->title, $e->member?->name, $e->member?->phone, $came, $held, $pct, $e->statusLabel(),
+                        $e->status === TrainingEnrolment::ENROLLED ? null : $e->decided_at?->toDateString(), $e->result_note];
+                })->all()],
         ];
     }
 

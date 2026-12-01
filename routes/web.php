@@ -308,6 +308,7 @@ Route::middleware(['auth', 'can:teach,unit'])->prefix('units/{unit}/training')->
         Route::post('/courses', [Unit\TrainingController::class, 'storeCourse'])->name('courses.store');
         Route::put('/courses/{course}', [Unit\TrainingController::class, 'updateCourse'])->name('courses.update');
         Route::get('/needs', [Unit\TrainingController::class, 'needs'])->name('needs');
+        Route::get('/report', [Unit\TrainingController::class, 'report'])->middleware('throttle:20,1')->name('report');
         Route::get('/classes/new', [Unit\TrainingController::class, 'create'])->name('create');
         Route::post('/classes', [Unit\TrainingController::class, 'store'])->name('store');
         Route::get('/classes/{class}/edit', [Unit\TrainingController::class, 'edit'])->name('edit');
@@ -321,6 +322,8 @@ Route::middleware(['auth', 'can:teach,unit'])->prefix('units/{unit}/training')->
         Route::delete('/sessions/{session}', [Unit\TrainingController::class, 'destroySession'])->name('sessions.destroy');
     });
     Route::get('/classes/{class}', [Unit\TrainingController::class, 'show'])->name('show');
+    Route::get('/classes/{class}/attendance', [Unit\TrainingController::class, 'attendance'])->name('attendance');
+    Route::get('/classes/{class}/attendance.xlsx', [Unit\TrainingController::class, 'attendanceExcel'])->middleware('throttle:20,1')->name('attendance.excel');
     Route::get('/sessions/{session}/register', [Unit\TrainingController::class, 'register'])->name('register');
     Route::post('/sessions/{session}/register', [Unit\TrainingController::class, 'saveRegister'])->name('register.save');
 });

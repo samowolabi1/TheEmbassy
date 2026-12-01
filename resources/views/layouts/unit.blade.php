@@ -23,6 +23,7 @@
         if ($user->can('manage-training', $unit)) {
             $nav[] = ['id' => 'training-needs', 'label' => 'Who needs what', 'route' => 'unit.training.needs'];
             $nav[] = ['id' => 'training-courses', 'label' => 'Courses', 'route' => 'unit.training.courses'];
+            $nav[] = ['id' => 'training-report', 'label' => 'Attendance report', 'route' => 'unit.training.report'];
         }
     }
     if ($unit->isMedia() && $user->can('media-team', $unit)) {

@@ -11,6 +11,7 @@ use App\Models\Unit;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 class TrainingTest extends TestCase
@@ -161,5 +162,57 @@ class TrainingTest extends TestCase
         $this->actingAs(User::factory()->staff('pastor')->create())->get(route('unit.training.needs', $this->unit))->assertOk();
         $choir = Unit::factory()->create();
         $this->actingAs($this->hod->user)->get(route('unit.training.index', $choir))->assertForbidden();
+    }
+
+    /**
+     * @return array<string, string> sheet name => sheet xml
+     */
+    private function sheets(TestResponse $response): array
+    {
+        $response->assertOk()->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        $zip = new \ZipArchive;
+        $zip->open($response->baseResponse->getFile()->getPathname());
+        $book = simplexml_load_string($zip->getFromName('xl/workbook.xml'));
+        $out = [];
+        foreach ($book->sheets->sheet as $sheet) {
+            $out[(string) $sheet['name']] = $zip->getFromName('xl/worksheets/sheet'.(count($out) + 1).'.xml');
+        }
+
+        return $out;
+    }
+
+    public function test_the_attendance_report_for_a_class_and_for_any_dates(): void
+    {
+        [$ada, $ben] = [Member::factory()->active()->create(['name' => 'Ada Obi']), Member::factory()->active()->create(['name' => 'Ben Udo'])];
+        $class = $this->makeClass('believers_class', 4); // started two weeks ago: three sessions held, one to come
+        $this->post(route('unit.training.enrol', [$this->unit, $class]), ['members' => [$ada->id, $ben->id]]);
+        $held = $class->sessions()->where('starts_at', '<=', now())->get();
+        $this->assertCount(3, $held);
+        foreach ($held as $i => $session) {
+            $this->post(route('unit.training.register.save', [$this->unit, $session]), ['present' => $i === 0 ? [$ada->id, $ben->id] : [$ada->id]]);
+        }
+
+        // On screen: Ada came to all three, Ben to one of three.
+        $this->get(route('unit.training.attendance', [$this->unit, $class]))->assertOk()
+            ->assertSeeInOrder(['Ada Obi', '3/3', '100%'])->assertSeeInOrder(['Ben Udo', '1/3', '33%'])->assertSee('67%');
+
+        // The class's own workbook.
+        $sheets = $this->sheets($this->get(route('unit.training.attendance.excel', [$this->unit, $class])));
+        $this->assertSame(['Summary', 'Register', 'Sessions'], array_keys($sheets));
+        $this->assertStringContainsString('Ben Udo', $sheets['Register']);
+        $this->assertStringContainsString('✓', $sheets['Register']);
+
+        // Every class in some dates, from the Training area and from admin › Reports.
+        $this->get(route('unit.training.report', $this->unit))->assertOk()->assertSee('Download (Excel)');
+        $sheets = $this->sheets($this->get(route('unit.training.report', [$this->unit, 'download' => 1, 'from' => today()->subMonth()->toDateString(), 'to' => today()->toDateString()])));
+        $this->assertSame(['Summary', 'Classes', 'Sessions', 'Students'], array_keys($sheets));
+        $this->assertStringContainsString('Believers', $sheets['Classes']);
+        $this->assertStringContainsString('Ada Obi', $sheets['Students']);
+        $this->actingAs(User::factory()->staff('super')->create())->get(route('admin.reports.download', ['report' => 'training']))->assertOk();
+
+        // Teachers see their class's attendance; only the HOD gets the report for any dates.
+        $this->actingAs($this->teacher->user)->get(route('unit.training.attendance', [$this->unit, $class]))->assertOk();
+        $this->get(route('unit.training.report', $this->unit))->assertForbidden();
+        $this->actingAs(Member::factory()->active()->create()->user)->get(route('unit.training.attendance.excel', [$this->unit, $class]))->assertForbidden();
     }
 }

@@ -10,6 +10,7 @@
                 @if ($class->teachers->isNotEmpty()) · taught by {{ $class->teachers->pluck('name')->join(', ', ' and ') }}@endif
             </span>
         </div>
+        <a href="{{ route('unit.training.attendance', [$unit, $class]) }}" class="btn btn--outline">Attendance</a>
         @if ($current)
             <a href="{{ route('unit.training.register', [$unit, $current]) }}" class="btn btn--gold">Take the register: {{ $current->starts_at->isToday() ? 'today' : $current->starts_at->format('D j M') }}</a>
         @endif

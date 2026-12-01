@@ -98,6 +98,55 @@ class Training
         $session->present()->sync($ids->mapWithKeys(fn ($id) => [$id => ['marked_by' => $by->id]])->all());
     }
 
+    /**
+     * A class's register as a grid: the sessions held so far, and for each student which of them
+     * they came to.
+     *
+     * @return array{sessions: Collection<int, TrainingSession>, rows: Collection<int, array{enrolment: TrainingEnrolment, came: array<int, bool>, attended: int, rate: ?float}>}
+     */
+    public function grid(TrainingClass $class): array
+    {
+        $sessions = $class->sessions()->where('cancelled', false)->where('starts_at', '<=', now())->with('present:id')->get();
+        $rows = $class->enrolments()->where('status', '!=', TrainingEnrolment::WITHDRAWN)->with('member')->get()
+            ->sortBy(fn ($e) => $e->member->name)->values()
+            ->map(function (TrainingEnrolment $e) use ($sessions) {
+                $came = $sessions->mapWithKeys(fn ($s) => [$s->id => $s->present->contains('id', $e->member_id)])->all();
+                $attended = count(array_filter($came));
+
+                return ['enrolment' => $e, 'came' => $came, 'attended' => $attended, 'rate' => $sessions->count() ? $attended / $sessions->count() : null];
+            });
+
+        return ['sessions' => $sessions, 'rows' => $rows];
+    }
+
+    /**
+     * The grid as an Excel workbook: a summary, then the register.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function gridSheets(TrainingClass $class): array
+    {
+        ['sessions' => $sessions, 'rows' => $rows] = $this->grid($class);
+        $rates = $rows->pluck('rate')->filter(fn ($r) => $r !== null);
+
+        return [
+            ['name' => 'Summary', 'title' => [config('church.name').': '.$class->title, $class->course->name.' · '.$class->when().' · made '.now()->format('j M Y, g:i A'), ''], 'pairs' => [
+                ['Teachers', $class->teachers->pluck('name')->join(', ') ?: 'None set'],
+                ['Students', $rows->count()],
+                ['Sessions held so far', $sessions->count()],
+                ['Average attendance', $rates->isNotEmpty() ? $rates->avg() : null, 'percent'],
+                ['At every session', $rows->filter(fn ($r) => $sessions->isNotEmpty() && $r['attended'] === $sessions->count())->count()],
+                ['At fewer than half', $rows->filter(fn ($r) => $sessions->isNotEmpty() && $sessions->count() > $r['attended'] * 2)->count()],
+            ]],
+            ['name' => 'Register', 'columns' => [['Name'], ['Phone'], ...$sessions->map(fn ($s) => [$s->starts_at->format('j M')])->all(), ['Attended', 'int'], ['Held', 'int'], ['Attendance', 'percent'], ['Result']],
+                'rows' => $rows->map(fn ($r) => [$r['enrolment']->member->name, $r['enrolment']->member->phone, ...array_map(fn ($c) => $c ? '✓' : '', array_values($r['came'])),
+                    $r['attended'], $sessions->count(), $r['rate'], $r['enrolment']->statusLabel()])->all()],
+            ['name' => 'Sessions', 'columns' => [['Date', 'date'], ['Time'], ['Topic'], ['Present', 'int'], ['Absent', 'int']],
+                'rows' => $sessions->map(fn ($s) => [$s->starts_at->toDateString(), $s->starts_at->format('g:i A'), $s->topic,
+                    $rows->filter(fn ($r) => $r['came'][$s->id] ?? false)->count(), $rows->reject(fn ($r) => $r['came'][$s->id] ?? false)->count()])->all()],
+        ];
+    }
+
     private function tell(Member $member, string $title, string $body, string $button): void
     {
         $url = route('account.classes');

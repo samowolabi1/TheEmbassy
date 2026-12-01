@@ -9,13 +9,17 @@ use App\Models\TrainingCourse;
 use App\Models\TrainingEnrolment;
 use App\Models\TrainingSession;
 use App\Models\Unit;
+use App\Services\Reports\Reports;
 use App\Services\Training\Training;
+use App\Support\Xlsx;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * The Training unit's area. The HOD and assistant run courses and classes, put people in them and
@@ -248,6 +252,44 @@ class TrainingController extends Controller
             'people' => $course?->needing()->with('unit')->orderBy('name')->paginate(50)->withQueryString(),
             'classes' => $course ? $course->classes()->open()->orderBy('starts_on')->get() : collect(),
         ]);
+    }
+
+    public function attendance(Request $request, Unit $unit, TrainingClass $class): View
+    {
+        $this->canSee($request, $unit, $class->loadMissing('teachers'));
+
+        return view('unit.training.attendance', ['unit' => $unit, 'class' => $class->load('course'), ...$this->training->grid($class)]);
+    }
+
+    public function attendanceExcel(Request $request, Unit $unit, TrainingClass $class): BinaryFileResponse
+    {
+        $this->canSee($request, $unit, $class->loadMissing('teachers'));
+        abort_unless(Xlsx::available(), 500, 'This server can\'t make Excel files: ask your host to turn on PHP\'s zip extension.');
+        $path = Xlsx::write($this->training->gridSheets($class->load('course')), $class->title.' attendance');
+
+        return response()->download($path, Str::slug($class->title).'-attendance.xlsx', ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])->deleteFileAfterSend();
+    }
+
+    /**
+     * Every class in the dates chosen: the same workbook as admin › Reports › Training classes,
+     * here for the Training HOD, who isn't an administrator.
+     */
+    public function report(Request $request, Unit $unit, Reports $reports): View|BinaryFileResponse
+    {
+        $data = $request->validate(['from' => ['nullable', 'date'], 'to' => ['nullable', 'date', 'after_or_equal:from']]);
+        if (! $request->has('download')) {
+            return view('unit.training.report', ['unit' => $unit, 'from' => $data['from'] ?? today()->subMonths(3)->startOfMonth()->toDateString(), 'to' => $data['to'] ?? today()->toDateString()]);
+        }
+        abort_unless(Xlsx::available(), 500, 'This server can\'t make Excel files: ask your host to turn on PHP\'s zip extension.');
+        $from = Carbon::parse($data['from'] ?? today()->subMonths(3)->startOfMonth());
+        $to = Carbon::parse($data['to'] ?? today());
+        if ($from->diffInYears($to) > 5) {
+            $from = $to->copy()->subYears(5);
+        }
+        $path = Xlsx::write($reports->build('training', $from, $to), config('church.short_name').' Training classes');
+
+        return response()->download($path, Str::slug(config('church.short_name').' training classes').'-'.$from->format('Y-m-d').'-to-'.$to->format('Y-m-d').'.xlsx',
+            ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])->deleteFileAfterSend();
     }
 
     /**
