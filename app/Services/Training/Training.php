@@ -15,6 +15,8 @@ use App\Services\Messaging\WhatsApp;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
+use function Illuminate\Support\defer;
+
 /**
  * The Training unit's work: putting people in a class, the register, and results. Passing a
  * built-in course sets that record on the member (the exam itself happens outside the app).
@@ -147,7 +149,15 @@ class Training
         ];
     }
 
+    /**
+     * Messages go out once the page has been sent, so adding a whole class doesn't keep the HOD waiting.
+     */
     private function tell(Member $member, string $title, string $body, string $button): void
+    {
+        defer(fn () => $this->send($member, $title, $body, $button));
+    }
+
+    private function send(Member $member, string $title, string $body, string $button): void
     {
         $url = route('account.classes');
         $member->loadMissing('user');

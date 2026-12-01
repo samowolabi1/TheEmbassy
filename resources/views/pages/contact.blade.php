@@ -22,15 +22,15 @@
                         <label class="honeypot" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                         <div class="grid-auto" style="--min: 220px; --gap: 14px">
                             <label class="field">Your name
-                                <input type="text" name="name" value="{{ old('name') }}" required maxlength="100" autocomplete="name">
+                                <input type="text" name="name" value="{{ old('name', auth()->user()?->member?->name ?? auth()->user()?->name) }}" required maxlength="100" autocomplete="name">
                                 @error('name') <span class="field-error">{{ $message }}</span> @enderror
                             </label>
                             <label class="field">Email
-                                <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email">
+                                <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" required autocomplete="email">
                                 @error('email') <span class="field-error">{{ $message }}</span> @enderror
                             </label>
                             <label class="field">Phone (optional)
-                                <input type="tel" name="phone" value="{{ old('phone') }}" maxlength="40" autocomplete="tel">
+                                <input type="tel" name="phone" value="{{ old('phone', auth()->user()?->member?->phone) }}" maxlength="40" autocomplete="tel">
                             </label>
                             <label class="field">About
                                 <select name="subject" required>

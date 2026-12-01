@@ -152,6 +152,9 @@ class TrainingTest extends TestCase
             ->assertSee($class->title)->assertSee('Annex')->assertSee('Done (from your own answer)');
         $this->actingAs($this->teacher->user)->get(route('account'))->assertSee('Classes I teach');
 
+        $class->forceFill(['status' => TrainingClass::FINISHED])->save();
+        $this->actingAs($worker->user)->get(route('account.classes'))->assertSee('Your result will show here');
+
         // Out of class, what the rank still needs is shown.
         TrainingEnrolment::where('member_id', $worker->id)->update(['status' => TrainingEnrolment::WITHDRAWN]);
         $this->actingAs($worker->user)->get(route('account.classes'))->assertSee('Next for you as a worker')->assertSee('Workers&#039; in training class', false);

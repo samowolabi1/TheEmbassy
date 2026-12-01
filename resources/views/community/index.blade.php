@@ -40,7 +40,7 @@
                             @include('library.cover', ['book' => $r->book])
                             <span class="stack" style="gap: 2px">
                                 <strong>{{ $r->book->title }}</strong>
-                                <span class="field-hint"><span class="stars">{{ $r->stars() }}</span> · {{ \App\Models\Member::firstNameOf($r->member->name) }}</span>
+                                <span class="field-hint"><span class="stars" aria-label="{{ $r->rating }} out of 5">{{ $r->stars() }}</span> · {{ \App\Models\Member::firstNameOf($r->member->name) }}</span>
                             </span>
                         </a>
                     @empty

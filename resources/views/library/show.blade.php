@@ -17,7 +17,7 @@
                 <h1 class="h2" style="margin: 0">{{ $book->title }}</h1>
                 <p class="lede" style="margin: 0">by {{ $book->author }}</p>
                 @if ($avg)
-                    <p style="margin: 0; font-weight: 700"><span class="stars">{{ str_repeat('★', (int) round($avg)) }}{{ str_repeat('☆', 5 - (int) round($avg)) }}</span> {{ number_format($avg, 1) }} from {{ $reviews->count() }} {{ \Illuminate\Support\Str::plural('review', $reviews->count()) }}</p>
+                    <p style="margin: 0; font-weight: 700"><span class="stars" aria-hidden="true">{{ str_repeat('★', (int) round($avg)) }}{{ str_repeat('☆', 5 - (int) round($avg)) }}</span> {{ number_format($avg, 1) }} from {{ $reviews->count() }} {{ \Illuminate\Support\Str::plural('review', $reviews->count()) }}</p>
                 @endif
                 @if ($book->description)
                     <p style="margin: 0; white-space: pre-line; line-height: 1.7">{{ $book->description }}</p>

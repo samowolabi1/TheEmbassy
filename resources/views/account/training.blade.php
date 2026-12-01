@@ -29,7 +29,9 @@
                             {{ $c->when() }}@if ($c->schedule)<br>{{ $c->schedule }}@endif @if ($c->venue)<br>{{ $c->venue }}@endif
                             @if ($c->teachers->isNotEmpty())<br>Taught by {{ $c->teachers->pluck('name')->join(', ', ' and ') }}@endif
                         </p>
-                        @if ($upcoming->isNotEmpty())
+                        @if ($c->status === 'finished')
+                            <p class="training-card__dates" style="margin: 0">The class has finished. Your result will show here once the Training unit records it.</p>
+                        @elseif ($upcoming->isNotEmpty())
                             <ul class="training-card__dates">
                                 @foreach ($upcoming as $s)
                                     <li><strong>{{ $s->starts_at->format('D j M') }}</strong> {{ $s->starts_at->format('g:i A') }}@if ($s->topic) · {{ $s->topic }}@endif</li>

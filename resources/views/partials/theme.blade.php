@@ -9,5 +9,5 @@
 @if ($overrides->isNotEmpty())
     <style>:root { @foreach ($overrides as $name => $hex) --{{ $name }}: {{ $hex }}; @endforeach
         {{-- Another accent colour: shade the gold surfaces from it, the way the logo's gold shades. --}}
-        @if ($overrides->has('gold')) --gold-deep: color-mix(in srgb, {{ $overrides['gold'] }} 86%, #000); --gold-light: color-mix(in srgb, {{ $overrides['gold'] }} 90%, #fff); @endif }</style>
+        @if ($overrides->has('gold')) --gold-deep: {{ \App\Support\Colour::mix($overrides['gold'], '#000000', 0.14) }}; --gold-light: {{ \App\Support\Colour::mix($overrides['gold'], '#ffffff', 0.1) }}; @endif }</style>
 @endif

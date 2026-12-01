@@ -54,15 +54,15 @@
                         <legend>About you</legend>
                         <div class="grid-auto" style="--min: 220px; --gap: 14px">
                             <label class="field">Your name
-                                <input type="text" name="owner_name" value="{{ old('owner_name') }}" required maxlength="100" autocomplete="name">
+                                <input type="text" name="owner_name" value="{{ old('owner_name', auth()->user()?->member?->name ?? auth()->user()?->name) }}" required maxlength="100" autocomplete="name">
                                 @error('owner_name') <span class="field-error">{{ $message }}</span> @enderror
                             </label>
                             <label class="field">Email (your login)
-                                <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email">
+                                <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" required autocomplete="email">
                                 @error('email') <span class="field-error">{{ $message }}</span> @enderror
                             </label>
                             <label class="field">Phone
-                                <input type="tel" name="phone" value="{{ old('phone') }}" required maxlength="40" autocomplete="tel">
+                                <input type="tel" name="phone" value="{{ old('phone', auth()->user()?->member?->phone) }}" required maxlength="40" autocomplete="tel">
                                 @error('phone') <span class="field-error">{{ $message }}</span> @enderror
                             </label>
                             <label class="field">WhatsApp (if different)

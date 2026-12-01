@@ -77,15 +77,15 @@
                     <fieldset class="notice-form__group">
                         <legend>Your details</legend>
                         <label class="field">Full name
-                            <input type="text" name="name" value="{{ old('name') }}" required maxlength="100" autocomplete="name" @error('name') aria-invalid="true" @enderror>
+                            <input type="text" name="name" value="{{ old('name', auth()->user()?->member?->name ?? auth()->user()?->name) }}" required maxlength="100" autocomplete="name" @error('name') aria-invalid="true" @enderror>
                             @error('name') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Email (we send your tickets here)
-                            <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email" @error('email') aria-invalid="true" @enderror>
+                            <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" required autocomplete="email" @error('email') aria-invalid="true" @enderror>
                             @error('email') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Phone (optional)
-                            <input type="tel" name="phone" value="{{ old('phone') }}" maxlength="40" autocomplete="tel">
+                            <input type="tel" name="phone" value="{{ old('phone', auth()->user()?->member?->phone) }}" maxlength="40" autocomplete="tel">
                         </label>
                     </fieldset>
                     @if ($hasPaid && ! $paymentsEnabled)

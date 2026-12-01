@@ -123,15 +123,15 @@
                             </label>
                         @endif
                         <label class="field">Your name
-                            <input type="text" name="name" value="{{ old('name') }}" required maxlength="100" autocomplete="name">
+                            <input type="text" name="name" value="{{ old('name', auth()->user()?->member?->name ?? auth()->user()?->name) }}" required maxlength="100" autocomplete="name">
                             @error('name') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Phone
-                            <input type="tel" name="phone" value="{{ old('phone') }}" required maxlength="40" autocomplete="tel">
+                            <input type="tel" name="phone" value="{{ old('phone', auth()->user()?->member?->phone) }}" required maxlength="40" autocomplete="tel">
                             @error('phone') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Email (optional)
-                            <input type="email" name="email" value="{{ old('email') }}" autocomplete="email">
+                            <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" autocomplete="email">
                             @error('email') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Message

@@ -132,7 +132,7 @@
   color: var(--navy);
 }
 .stars {
-  color: var(--gold);
+  color: var(--gold-deep);
   letter-spacing: 2px;
 }
 /* Pick a rating: the stars are in reverse order so hovering lights up the ones before. */

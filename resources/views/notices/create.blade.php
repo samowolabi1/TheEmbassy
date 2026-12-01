@@ -35,15 +35,15 @@
                             @error('organisation') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Your name
-                            <input type="text" name="contact_name" value="{{ old('contact_name') }}" required maxlength="100" autocomplete="name" @error('contact_name') aria-invalid="true" @enderror>
+                            <input type="text" name="contact_name" value="{{ old('contact_name', auth()->user()?->member?->name ?? auth()->user()?->name) }}" required maxlength="100" autocomplete="name" @error('contact_name') aria-invalid="true" @enderror>
                             @error('contact_name') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Email (for your receipt)
-                            <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email" @error('email') aria-invalid="true" @enderror>
+                            <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" required autocomplete="email" @error('email') aria-invalid="true" @enderror>
                             @error('email') <span class="field-error">{{ $message }}</span> @enderror
                         </label>
                         <label class="field">Phone (optional, shown on the notice)
-                            <input type="tel" name="phone" value="{{ old('phone') }}" maxlength="40" autocomplete="tel">
+                            <input type="tel" name="phone" value="{{ old('phone', auth()->user()?->member?->phone) }}" maxlength="40" autocomplete="tel">
                         </label>
                     </div>
                 </fieldset>
