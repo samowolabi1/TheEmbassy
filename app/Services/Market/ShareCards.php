@@ -29,7 +29,7 @@ class ShareCards
 
     private const S = 2;
 
-    private const NAVY = '#0a1d3f';
+    private const NAVY = '#0b2463';
 
     private const GOLD = '#e0a82e';
 
@@ -290,7 +290,7 @@ class ShareCards
             $letter = mb_strtoupper(mb_substr(trim($name), 0, 1));
             $size = min($w, $h) * 0.45 * $s;
             $box = imagettfbbox($size, 0, $this->font('Poppins-Black.ttf'), $letter);
-            imagettftext($area, $size, 0, (int) (($w * $s - ($box[2] - $box[0])) / 2 - $box[0]), (int) (($h * $s + abs($box[7])) / 2), imagecolorallocate($area, 10, 29, 63), $this->font('Poppins-Black.ttf'), $letter);
+            imagettftext($area, $size, 0, (int) (($w * $s - ($box[2] - $box[0])) / 2 - $box[0]), (int) (($h * $s + abs($box[7])) / 2), imagecolorallocate($area, 11, 36, 99), $this->font('Poppins-Black.ttf'), $letter);
         } else {
             $cells = count($photos) >= 4 ? [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 0.5, 0.5], [0.5, 0.5, 0.5, 0.5]]
                 : (count($photos) >= 2 ? [[0, 0, 0.6, 1], [0.6, 0, 0.4, 1]] : [[0, 0, 1, 1]]);
@@ -298,7 +298,7 @@ class ShareCards
                 $this->cover($area, $photos[$i], (int) ($cx * $w * $s), (int) ($cy * $h * $s), (int) ($cw * $w * $s), (int) ($ch * $h * $s));
             }
             if (count($cells) > 1) {
-                $line = imagecolorallocate($area, 10, 29, 63);
+                $line = imagecolorallocate($area, 11, 36, 99);
                 imagesetthickness($area, 6 * $s);
                 foreach ($cells as [$cx, $cy]) {
                     $cx > 0 && imageline($area, (int) ($cx * $w * $s), 0, (int) ($cx * $w * $s), $h * $s, $line);
@@ -308,7 +308,7 @@ class ShareCards
         }
         if ($radius > 0) {
             // Round the corners by painting them in the background colour.
-            $bg = imagecolorallocate($area, 10, 29, 63);
+            $bg = imagecolorallocate($area, 11, 36, 99);
             $r = $radius * $s;
             foreach ([[0, 0, $r, $r], [$w * $s - $r, 0, $w * $s - $r, $r], [0, $h * $s - $r, $r, $h * $s - $r], [$w * $s - $r, $h * $s - $r, $w * $s - $r, $h * $s - $r]] as [$px, $py, $ex, $ey]) {
                 for ($yy = 0; $yy < $r; $yy++) {

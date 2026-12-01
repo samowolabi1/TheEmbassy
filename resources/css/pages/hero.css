@@ -35,7 +35,7 @@
 .hero2__glow span:nth-child(2) {
   bottom: -26vmax;
   right: -10vmax;
-  background: var(--gold);
+  background: var(--gold-grad);
   opacity: 0.22;
   animation-duration: 28s;
   animation-delay: -6s;
@@ -87,14 +87,14 @@
   overflow: hidden;
 }
 .hero2__slide--mid .hero2__bg {
-  background: radial-gradient(120% 90% at 85% 10%, rgba(42, 92, 180, 0.55), transparent 60%), linear-gradient(135deg, #0b2250, #06132b 70%);
+  background: radial-gradient(120% 90% at 85% 10%, rgba(42, 92, 180, 0.55), transparent 60%), linear-gradient(135deg, #0b2250, #081b4b 70%);
 }
 .hero2__slide--night .hero2__bg,
 .hero2__slide--navy .hero2__bg {
-  background: radial-gradient(90% 80% at 90% 90%, rgba(224, 170, 30, 0.2), transparent 60%), linear-gradient(160deg, #0a1d3f, #050f22 75%);
+  background: radial-gradient(90% 80% at 90% 90%, rgba(214, 168, 11, 0.2), transparent 60%), linear-gradient(160deg, #0b2463, #050f22 75%);
 }
 .hero2__slide--gold .hero2__bg {
-  background: radial-gradient(80% 90% at 85% 20%, #ffd76a, transparent 60%), linear-gradient(135deg, #f2c14b, #e0aa1e 55%, #c98b12);
+  background: radial-gradient(80% 90% at 85% 20%, #e9c443, transparent 60%), linear-gradient(135deg, #deb406, #d6a80b 55%, #c08400);
 }
 .hero2__slide--photo .hero2__bg {
   background: var(--midnight);
@@ -109,7 +109,7 @@
   mask-image: linear-gradient(90deg, transparent, #000 40%, #000 70%, transparent);
 }
 .hero2__slide--light .hero2__bg::before {
-  background-image: radial-gradient(rgba(6, 19, 43, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(8, 27, 75, 0.08) 1px, transparent 1px);
 }
 .hero2__photo {
   position: absolute;
@@ -184,11 +184,11 @@
   color: var(--gold);
 }
 .hero2__kicker--gold {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .hero2__slide--light .hero2__kicker--outline {
-  border-color: rgba(6, 19, 43, 0.3);
+  border-color: rgba(8, 27, 75, 0.3);
   background: rgba(255, 255, 255, 0.25);
   color: var(--midnight);
 }
@@ -211,7 +211,7 @@
 }
 .hero2__slide--light .accent {
   color: var(--white);
-  text-shadow: 0 2px 0 rgba(6, 19, 43, 0.12);
+  text-shadow: 0 2px 0 rgba(8, 27, 75, 0.12);
 }
 .hero2__text {
   margin: 0;
@@ -221,7 +221,7 @@
   color: var(--mist);
 }
 .hero2__slide--light .hero2__text {
-  color: rgba(6, 19, 43, 0.8);
+  color: rgba(8, 27, 75, 0.8);
 }
 .hero2__ctas {
   display: flex;
@@ -272,7 +272,7 @@
   gap: 8px;
 }
 .hero2__slide--light .hero2__card {
-  border-color: rgba(6, 19, 43, 0.15);
+  border-color: rgba(8, 27, 75, 0.15);
   background: rgba(255, 255, 255, 0.35);
   color: var(--midnight);
 }
@@ -364,9 +364,9 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
-  box-shadow: 0 0 0 8px rgba(224, 170, 30, 0.18);
+  box-shadow: 0 0 0 8px rgba(214, 168, 11, 0.18);
 }
 .hero2__card--verse {
   margin: 0;
@@ -434,7 +434,7 @@
   position: absolute;
   inset: 0;
   width: 0;
-  background: var(--gold);
+  background: var(--gold-grad);
   border-radius: inherit;
 }
 .hero2__step.is-done .hero2__step-fill {
@@ -502,11 +502,11 @@
 }
 .hero2__btn--solid {
   border-color: var(--gold);
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .hero2__btn--solid:hover {
-  background: #f0bb32;
+  background: #deb406;
 }
 .hero2__btn:focus-visible,
 .hero2__step:focus-visible {
@@ -533,9 +533,9 @@
 /* The moving strip of words under the hero */
 .ticker {
   overflow: hidden;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
-  border-top: 1px solid rgba(6, 19, 43, 0.1);
+  border-top: 1px solid rgba(8, 27, 75, 0.1);
 }
 .ticker__track {
   display: flex;

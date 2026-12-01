@@ -35,9 +35,9 @@ class MarketDemoSeeder extends Seeder
         'Food' => ['#f97316', '#b45309'],
         'Fashion' => ['#7c3aed', '#3b0764'],
         'Beauty' => ['#ec4899', '#9d174d'],
-        'Services' => ['#0ea5e9', '#0a1d3f'],
+        'Services' => ['#0ea5e9', '#0b2463'],
         'Books & media' => ['#16a34a', '#14532d'],
-        'Crafts & gifts' => ['#e0aa1e', '#92400e'],
+        'Crafts & gifts' => ['#d6a80b', '#92400e'],
         'Other' => ['#64748b', '#1e293b'],
     ];
 

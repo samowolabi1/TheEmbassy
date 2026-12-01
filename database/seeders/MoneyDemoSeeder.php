@@ -158,6 +158,9 @@ class MoneyDemoSeeder extends Seeder
 
     private function in(Carbon $on, string $title, string $category, int $kobo, string $method, string $by, ?string $note = null, ?string $status = null, ?string $reason = null): void
     {
+        if ($on->gt(today())) {
+            return; // Early in the month, this month's later entries haven't happened yet.
+        }
         $status ??= $on->gt(today()->subDays(7)) ? Income::PENDING : Income::CONFIRMED;
         $income = new Income(['title' => $title, 'category' => $category, 'amount' => $kobo, 'received_on' => $on, 'method' => $method, 'description' => $note]);
         $income->forceFill([...$this->decision($on, $status, $reason), 'recorded_by' => $this->staff[$by]->id, 'created_at' => $on->copy()->setTime(14, 0), 'updated_at' => $on->copy()->setTime(14, 0)])->save();

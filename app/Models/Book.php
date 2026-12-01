@@ -31,7 +31,7 @@ class Book extends Model
     ];
 
     /** Colours for books without a cover photo. */
-    public const SPINES = ['#0a1d3f', '#7c3aed', '#16a34a', '#b45309', '#9d174d', '#0e7490', '#1e3a8a', '#92400e'];
+    public const SPINES = ['#0b2463', '#7c3aed', '#16a34a', '#b45309', '#9d174d', '#0e7490', '#1e3a8a', '#92400e'];
 
     protected static function booted(): void
     {

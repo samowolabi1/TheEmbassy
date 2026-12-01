@@ -159,7 +159,7 @@ fieldset {
 }
 .preset[aria-pressed='true'] {
   border-color: var(--gold);
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   font-weight: 800;
 }
@@ -347,7 +347,7 @@ fieldset {
   font-weight: 800;
   font-size: 14px;
   color: var(--midnight);
-  background: var(--gold);
+  background: var(--gold-grad);
   padding: 4px 10px;
   border-radius: 999px;
 }

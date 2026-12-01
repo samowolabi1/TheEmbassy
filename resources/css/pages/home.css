@@ -43,7 +43,7 @@
   color: var(--navy);
 }
 .tile-gold {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 
@@ -266,7 +266,7 @@
   color: var(--ink);
 }
 .event-row--gold {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .event-row__title {
@@ -419,7 +419,7 @@
 .testimony__avatar {
   width: 46px;
   height: 46px;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   font-size: 14px;
 }

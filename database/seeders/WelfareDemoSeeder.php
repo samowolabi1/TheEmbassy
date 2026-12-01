@@ -50,8 +50,8 @@ class WelfareDemoSeeder extends Seeder
 
     /** [title, summary, starts in days (negative: past), lasts days, status, colours] */
     public const PROJECTS = [
-        ['Christmas community outreach', 'Food packs, gifts for children and prayer for families around the church. Members bring items in December, and the welfare unit packs and shares them on the Saturday before Christmas.', 21, 1, 'upcoming', ['#0a1d3f', '#2a5298']],
-        ['Back to school drive', 'School bags, books and uniforms for children of members and neighbours who need them, handed out before the new term.', -3, 14, 'ongoing', ['#8a6304', '#e0aa1e']],
+        ['Christmas community outreach', 'Food packs, gifts for children and prayer for families around the church. Members bring items in December, and the welfare unit packs and shares them on the Saturday before Christmas.', 21, 1, 'upcoming', ['#0b2463', '#2a5298']],
+        ['Back to school drive', 'School bags, books and uniforms for children of members and neighbours who need them, handed out before the new term.', -3, 14, 'ongoing', ['#8a6304', '#d6a80b']],
         ['Hospital visitation month', 'Every Saturday in October the team visited members and neighbours in three hospitals with prayer, food and help with bills.', -60, 30, 'done', ['#1f7a4d', '#4caf7d']],
         ['Widows\' care day', 'A day of food, health checks and fellowship for widows in the church and the community.', -110, 1, 'done', ['#5b2a86', '#a368d6']],
     ];
@@ -170,7 +170,7 @@ class WelfareDemoSeeder extends Seeder
             imagettftext($img, 84, 0, 104, $y, imagecolorallocate($img, 255, 255, 255), $font, $line);
             $y += 116;
         }
-        imagefilledrectangle($img, 110, $y + 10, 290, $y + 22, imagecolorallocate($img, 224, 170, 30));
+        imagefilledrectangle($img, 110, $y + 10, 290, $y + 22, imagecolorallocate($img, 214, 168, 11));
 
         $tmp = tempnam(sys_get_temp_dir(), 'welfare').'.jpg';
         imagejpeg($img, $tmp, 88);

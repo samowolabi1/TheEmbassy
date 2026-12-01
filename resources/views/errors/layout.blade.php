@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex">
     <title>@yield('title') · {{ config('church.short_name', config('app.name')) }}</title>
     <style>
-        :root { --navy: #0a1d3f; --gold: #e0aa1e; --midnight: #06132b; --slate: #56627a; --ivory: #fbf8f1; }
+        :root { --navy: #0b2463; --gold: #d6a80b; --gold-deep: #c08400; --gold-light: #deb406; --gold-grad: linear-gradient(135deg, #c08400 0%, #deb406 55%, #c99a10 100%); --midnight: #081b4b; --slate: #56627a; --ivory: #fbf8f1; }
         * { box-sizing: border-box; }
         body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--ivory); color: var(--navy); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
         main { max-width: 520px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -16,7 +16,7 @@
         p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--slate); }
         .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
         a.btn, button.btn { display: inline-flex; align-items: center; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--navy); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-        .btn--gold { background: var(--gold); border-color: var(--gold); color: var(--midnight); }
+        .btn--gold { background: var(--gold-grad); border-color: var(--gold); color: var(--midnight); }
         .btn--ghost { background: transparent; color: var(--navy); }
         img { width: 72px; height: auto; }
     </style>

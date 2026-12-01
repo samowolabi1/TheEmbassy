@@ -58,7 +58,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   display: flex;
   align-items: center;
@@ -162,14 +162,14 @@
   color: var(--white);
 }
 .series--navy .series__tag {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .series--navy .series__accent {
   color: var(--gold);
 }
 .series--gold {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .series--gold .series__tag {

@@ -4,7 +4,7 @@
 }
 
 .banner {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .banner__inner {

@@ -19,7 +19,7 @@ class AppController extends Controller
     public function manifest(): JsonResponse
     {
         $navy = config('church.brand.colors.navy');
-        $theme = is_string($navy) && preg_match('/^#[0-9a-fA-F]{3,8}$/', $navy) ? $navy : '#0A1D3F';
+        $theme = is_string($navy) && preg_match('/^#[0-9a-fA-F]{3,8}$/', $navy) ? $navy : '#0b2463';
 
         return response()->json([
             'name' => config('church.brand.app_name'),

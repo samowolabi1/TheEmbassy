@@ -8,8 +8,8 @@
     <title>Check in · {{ $meeting->title }}</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@500;700&display=swap">
     <style>
-        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0A1D3F; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
-        .eyebrow { color: #E0AA1E; font-weight: 700; letter-spacing: 0.14em; }
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0b2463; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
+        .eyebrow { color: #d6a80b; font-weight: 700; letter-spacing: 0.14em; }
         h1 { margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 4vw, 52px); }
         .code { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(64px, 14vw, 200px); letter-spacing: 0.08em; margin: 3vh 0; }
         .hint { font-size: clamp(16px, 1.8vw, 24px); color: #C9D6EE; }

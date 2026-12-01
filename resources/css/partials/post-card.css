@@ -16,7 +16,7 @@
   padding: 16px;
 }
 .label-chip--gold {
-  background: var(--gold);
+  background: var(--gold-grad);
 }
 .post-card__text {
   display: flex;

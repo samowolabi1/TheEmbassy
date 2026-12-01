@@ -308,7 +308,7 @@ p.welfare-lead {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--gold), #c8901a);
+  background: var(--gold-grad);
 }
 .welfare-project {
   overflow: hidden;
@@ -411,7 +411,7 @@ p.welfare-lead {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--gold), #c8901a);
+  background: var(--gold-grad);
 }
 .give-need__back {
   align-self: flex-start;

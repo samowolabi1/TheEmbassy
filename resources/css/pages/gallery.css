@@ -102,7 +102,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .gallery-grid__caption {

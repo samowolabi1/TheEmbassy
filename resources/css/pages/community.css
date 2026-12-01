@@ -86,7 +86,7 @@
   height: 24px;
   padding: 0 7px;
   border-radius: 999px;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   font-size: 12px;
   font-weight: 800;
@@ -219,7 +219,7 @@
   justify-content: center;
 }
 .msg--mine .msg__avatar {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .msg__bubble {
@@ -370,7 +370,7 @@
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(10, 29, 63, 0.12);
+  box-shadow: 0 10px 30px rgba(11, 36, 99, 0.12);
   padding: 8px;
 }
 .msg__pop--emoji {
@@ -803,11 +803,11 @@
 }
 /* The church's birthday post: a warm card in the stream. */
 .msg--celebration .msg__bubble {
-  background: linear-gradient(135deg, #fff6df, #ffe9c2);
-  border: 1px solid #f1d38f;
+  background: linear-gradient(135deg, #faf2dc, #f3e3b8);
+  border: 1px solid #e6cf8f;
 }
 .msg--celebration .msg__avatar {
-  background: #fff1c7;
+  background: #f6ecd2;
   font-size: 18px;
 }
 

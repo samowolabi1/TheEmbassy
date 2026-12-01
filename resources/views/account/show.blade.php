@@ -327,7 +327,7 @@
                         <p class="lede" style="margin: 0">On your birthday the church makes you a card, shares it in the community and celebrates you. Only the day is shown, never the year.</p>
                         <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
                             @if ($member->birthday)
-                                <a href="{{ route('account.birthday-card') }}" target="_blank" rel="noopener"><img src="{{ route('account.birthday-card') }}" alt="A preview of your birthday card" width="160" height="200" loading="lazy" style="border-radius: 12px; box-shadow: 0 6px 20px rgba(10, 29, 63, 0.15)"></a>
+                                <a href="{{ route('account.birthday-card') }}" target="_blank" rel="noopener"><img src="{{ route('account.birthday-card') }}" alt="A preview of your birthday card" width="160" height="200" loading="lazy" style="border-radius: 12px; box-shadow: 0 6px 20px rgba(11, 36, 99, 0.15)"></a>
                             @endif
                             <div class="stack" style="gap: 12px; flex: 1 1 240px">
                                 <label class="field">{{ $member->photo_path ? 'Change the photo on your card' : 'A photo for your card (optional)' }}

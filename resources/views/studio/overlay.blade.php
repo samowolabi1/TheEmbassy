@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Cinzel:wght@700&display=swap">
     {{-- Made for OBS: add as a browser source, 1920 × 1080. The background is see-through. --}}
     <style>
-        :root { --navy: #0a1d3f; --navy-2: #13306a; --gold: #e0a82e; --white: #fff; }
+        :root { --navy: #0b2463; --navy-2: #13306a; --gold: #d6a80b; --gold-deep: #c08400; --gold-light: #deb406; --gold-grad: linear-gradient(135deg, #c08400 0%, #deb406 55%, #c99a10 100%); --white: #fff; }
         * { box-sizing: border-box; }
         html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: transparent; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--white); }
         .layer { position: absolute; transition: opacity 0.5s ease, transform 0.5s ease; opacity: 0; pointer-events: none; }
@@ -25,19 +25,19 @@
         .scene__church { position: absolute; bottom: 60px; font-family: 'Cinzel', serif; font-size: 32px; letter-spacing: 0.12em; color: var(--gold); }
 
         .lower { left: 90px; bottom: 120px; transform: translateX(-40px); display: flex; align-items: stretch; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.35)); }
-        .lower__bar { width: 14px; background: var(--gold); border-radius: 8px 0 0 8px; }
+        .lower__bar { width: 14px; background: var(--gold-grad); border-radius: 8px 0 0 8px; }
         .lower__box { background: linear-gradient(90deg, var(--navy), var(--navy-2)); padding: 22px 44px 24px 30px; border-radius: 0 16px 16px 0; }
         .lower__name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 54px; line-height: 1.05; }
         .lower__title { font-size: 30px; font-weight: 600; color: var(--gold); margin-top: 6px; }
 
-        .verse { left: 50%; bottom: 120px; width: 1500px; transform: translate(-50%, 40px); background: rgba(10, 29, 63, 0.92); border-top: 6px solid var(--gold); border-radius: 18px; padding: 30px 48px 34px; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.35)); }
+        .verse { left: 50%; bottom: 120px; width: 1500px; transform: translate(-50%, 40px); background: rgba(11, 36, 99, 0.92); border-top: 6px solid var(--gold); border-radius: 18px; padding: 30px 48px 34px; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.35)); }
         .verse.on { transform: translate(-50%, 0); }
         .verse__ref { font-family: 'Cinzel', serif; font-size: 30px; color: var(--gold); letter-spacing: 0.08em; }
         .verse__text { font-size: 42px; line-height: 1.35; font-weight: 600; margin-top: 10px; }
 
         .with-ticker .lower, .with-ticker .verse { bottom: 170px; }
         .ticker { left: 0; right: 0; bottom: 0; height: 76px; transform: translateY(76px); display: flex; background: var(--navy); border-top: 4px solid var(--gold); }
-        .ticker__label { flex: none; display: grid; place-items: center; padding: 0 30px; background: var(--gold); color: var(--navy); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.06em; }
+        .ticker__label { flex: none; display: grid; place-items: center; padding: 0 30px; background: var(--gold-grad); color: var(--navy); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.06em; }
         .ticker__track { flex: 1; overflow: hidden; display: flex; align-items: center; }
         .ticker__text { white-space: nowrap; font-size: 32px; font-weight: 600; padding-left: 100%; animation: scroll 28s linear infinite; }
         @keyframes scroll { to { transform: translateX(-100%); } }

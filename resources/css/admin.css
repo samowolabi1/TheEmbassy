@@ -105,7 +105,7 @@ a.side__link:hover {
   color: var(--white);
 }
 .side__link[aria-current='page'] {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   font-weight: 800;
 }
@@ -116,7 +116,7 @@ a.side__link:hover {
 .side__badge {
   font-size: 11px;
   font-weight: 800;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   padding: 2px 8px;
   border-radius: 999px;
@@ -145,7 +145,7 @@ a.side__link:hover {
 .side__avatar {
   width: 38px;
   height: 38px;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   font-size: 13px;
 }
@@ -477,7 +477,7 @@ a.stat-tile--navy:hover {
   align-items: center;
 }
 .list-item--unread {
-  background: #fff8e1;
+  background: #faf3e1;
 }
 .empty-state {
   margin: 0;
@@ -496,7 +496,7 @@ a.stat-tile--navy:hover {
   border-top: 1px solid var(--line-soft);
 }
 .prayer-card--unread {
-  background: #fff8e1;
+  background: #faf3e1;
 }
 .prayer-card__head {
   display: flex;
@@ -695,7 +695,7 @@ a.stat-tile--navy:hover {
   color: var(--mist);
 }
 .week-picker a[aria-current='page'] {
-  background: var(--gold);
+  background: var(--gold-grad);
   border-color: var(--gold);
   color: var(--midnight);
 }
@@ -1046,7 +1046,7 @@ a.stat-tile--navy:hover {
   background: var(--navy);
 }
 .chart__online {
-  background: var(--gold);
+  background: var(--gold-grad);
 }
 .chart__num {
   font-size: 12px;
@@ -1078,7 +1078,7 @@ a.stat-tile--navy:hover {
   background: var(--navy);
 }
 .chart__key--online {
-  background: var(--gold);
+  background: var(--gold-grad);
 }
 .present-list {
   display: grid;
@@ -1497,7 +1497,7 @@ input[type='file'] {
   width: 100%;
   height: auto;
   border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(10, 29, 63, 0.16);
+  box-shadow: 0 8px 24px rgba(11, 36, 99, 0.16);
 }
 @media (max-width: 640px) {
   .share-kit {
@@ -1540,12 +1540,12 @@ input[type='file'] {
   color: var(--navy);
 }
 /* Colour swatches (as on the website) for previews of slides and leaders. */
-.bg-navy { background: #0a1d3f; }
-.bg-mid { background: #18325f; }
-.bg-night { background: #06132b; }
-.bg-gold { background: #e0aa1e; }
-.bg-ice { background: #e6eef7; }
-.bg-wash { background: #fff1c7; }
+.bg-navy { background: #0b2463; }
+.bg-mid { background: #16357a; }
+.bg-night { background: #081b4b; }
+.bg-gold { background: #d6a80b; }
+.bg-ice { background: #e7ecf8; }
+.bg-wash { background: #f6ecd2; }
 
 /* ---------- Help: the Help button and panel, guided tours, tooltips, help centre ---------- */
 .help-fab {
@@ -1563,7 +1563,7 @@ input[type='file'] {
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(10, 29, 63, 0.25);
+  box-shadow: 0 8px 24px rgba(11, 36, 99, 0.25);
 }
 .help-fab:hover,
 .help-fab:focus-visible {
@@ -1595,10 +1595,10 @@ input[type='file'] {
   border: 0;
   background: var(--white);
   color: var(--ink);
-  box-shadow: -12px 0 40px rgba(10, 29, 63, 0.18);
+  box-shadow: -12px 0 40px rgba(11, 36, 99, 0.18);
 }
 .help-panel::backdrop {
-  background: rgba(10, 29, 63, 0.35);
+  background: rgba(11, 36, 99, 0.35);
 }
 .help-panel__head {
   position: sticky;
@@ -1684,7 +1684,7 @@ input[type='file'] {
   position: fixed;
   z-index: 60;
   border-radius: 14px;
-  box-shadow: 0 0 0 4px var(--gold), 0 0 0 9999px rgba(10, 29, 63, 0.5);
+  box-shadow: 0 0 0 4px var(--gold), 0 0 0 9999px rgba(11, 36, 99, 0.5);
   pointer-events: none;
   transition: all 0.2s ease;
 }
@@ -1694,7 +1694,7 @@ input[type='file'] {
   padding: 16px 16px 14px;
   border-radius: 16px;
   background: var(--white);
-  box-shadow: 0 16px 40px rgba(10, 29, 63, 0.3);
+  box-shadow: 0 16px 40px rgba(11, 36, 99, 0.3);
   outline: none;
 }
 .tour-card__count {
@@ -1734,7 +1734,7 @@ input[type='file'] {
   padding: 10px 10px 10px 16px;
   border-radius: 999px;
   background: var(--white);
-  box-shadow: 0 8px 24px rgba(10, 29, 63, 0.18);
+  box-shadow: 0 8px 24px rgba(11, 36, 99, 0.18);
   font-size: 14px;
   font-weight: 600;
 }
@@ -1777,6 +1777,17 @@ input[type='file'] {
 .tip__button:hover,
 .tip__button:focus-visible {
   color: var(--navy);
+}
+/* On dark boxes the tip's "i" is light, so it can still be seen. */
+.box--navy .tip__button,
+.bg-navy .tip__button,
+.on-dark .tip__button {
+  color: var(--mist);
+}
+.box--navy .tip__button:hover,
+.bg-navy .tip__button:hover,
+.on-dark .tip__button:hover {
+  color: var(--white);
 }
 .tip__text {
   position: absolute;
@@ -1900,7 +1911,7 @@ input[type='file'] {
   margin: 3px;
   border-radius: 999px;
   background: var(--white);
-  box-shadow: 0 1px 3px rgba(10, 29, 63, 0.25);
+  box-shadow: 0 1px 3px rgba(11, 36, 99, 0.25);
   transition: transform 0.15s ease;
 }
 .switch input:checked {
@@ -2041,10 +2052,10 @@ input[type='file'] {
   @supports not selector(::-webkit-scrollbar) {
     .side {
       scrollbar-width: thin;
-      scrollbar-color: rgba(224, 170, 30, 0.35) transparent;
+      scrollbar-color: rgba(214, 168, 11, 0.35) transparent;
     }
     .side:hover {
-      scrollbar-color: rgba(224, 170, 30, 0.6) transparent;
+      scrollbar-color: rgba(214, 168, 11, 0.6) transparent;
     }
   }
   .side::-webkit-scrollbar-button {
@@ -2060,11 +2071,11 @@ input[type='file'] {
   .side::-webkit-scrollbar-thumb {
     border: 3px solid transparent;
     border-radius: 999px;
-    background: rgba(224, 170, 30, 0.35) padding-box;
+    background: rgba(214, 168, 11, 0.35) padding-box;
   }
   .side::-webkit-scrollbar-thumb:hover,
   .side::-webkit-scrollbar-thumb:active {
-    background-color: rgba(224, 170, 30, 0.85);
+    background-color: rgba(214, 168, 11, 0.85);
   }
   .js .side__collapse {
     display: grid;
@@ -2088,7 +2099,7 @@ input[type='file'] {
     font: inherit;
     font-weight: 700;
     font-size: 14px;
-    box-shadow: 0 8px 24px rgba(10, 29, 63, 0.25);
+    box-shadow: 0 8px 24px rgba(11, 36, 99, 0.25);
     cursor: pointer;
   }
   .side-collapsed .admin-main {
@@ -2190,7 +2201,7 @@ input[type='file'] {
 .storefront-preview { border-radius: 18px; overflow: hidden; border: 1px solid var(--admin-line, var(--line)); background: var(--white); max-width: 640px; }
 .storefront-preview__banner { aspect-ratio: 16 / 5; }
 .storefront-preview__bar { display: flex; align-items: center; gap: 12px; padding: 0 16px 14px; margin-top: -26px; }
-.storefront-preview__logo { flex: none; border-radius: 18px; border: 3px solid var(--white); background: var(--white); display: inline-flex; box-shadow: 0 4px 14px rgba(10, 29, 63, 0.16); }
+.storefront-preview__logo { flex: none; border-radius: 18px; border: 3px solid var(--white); background: var(--white); display: inline-flex; box-shadow: 0 4px 14px rgba(11, 36, 99, 0.16); }
 .storefront-preview__logo .shop-logo { border-radius: 15px; }
 .storefront-preview__bar strong { color: var(--navy); font-size: 17px; margin-top: 22px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -2224,7 +2235,7 @@ input[type='file'] {
 .quick-action:hover { border-color: var(--gold); transform: translateY(-1px); }
 .quick-action__icon { font-size: 24px; line-height: 1; }
 .progress { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin: 4px 0 6px; }
-.progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), #c8901a); }
+.progress span { display: block; height: 100%; border-radius: inherit; background: var(--gold-grad); }
 .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .checklist__item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
 .checklist__tick { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid var(--field-line); display: grid; place-items: center; font-weight: 800; color: var(--white); font-size: 14px; }
@@ -2277,8 +2288,8 @@ input[type='file'] {
   background:
     linear-gradient(to right, var(--white) 30%, rgba(255, 255, 255, 0)) left center / 28px 100% no-repeat local,
     linear-gradient(to left, var(--white) 30%, rgba(255, 255, 255, 0)) right center / 28px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgba(10, 29, 63, 0.16), transparent) left center / 12px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(10, 29, 63, 0.16), transparent) right center / 12px 100% no-repeat scroll;
+    radial-gradient(farthest-side at 0 50%, rgba(11, 36, 99, 0.16), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(11, 36, 99, 0.16), transparent) right center / 12px 100% no-repeat scroll;
 }
 
 /* The most used lists become cards on phones: each cell on its own line with its column name. */

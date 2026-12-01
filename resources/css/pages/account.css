@@ -277,7 +277,7 @@
   margin-left: 6px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   font-size: 11px;
   font-weight: 800;
@@ -339,7 +339,7 @@
   height: 24px;
   padding: 0 8px;
   border-radius: 999px;
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
   font-size: 12px;
   display: flex;
@@ -522,14 +522,14 @@
   align-items: center;
   padding: 20px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #fff6df, #ffe9c2);
-  border: 1px solid #f1d38f;
+  background: linear-gradient(135deg, #faf2dc, #f3e3b8);
+  border: 1px solid #e6cf8f;
 }
 .birthday-banner__card {
   width: 160px;
   height: auto;
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(10, 29, 63, 0.2);
+  box-shadow: 0 10px 30px rgba(11, 36, 99, 0.2);
 }
 @media (min-width: 640px) {
   .birthday-banner__card {

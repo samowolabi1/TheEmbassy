@@ -172,20 +172,20 @@ class BirthdayCard
 
     private function royal(GdImage $img, string $name, Carbon $day, ?GdImage $photo, array $t): void
     {
-        $this->gradient($img, ['#3a0d63', '#1d0b45', '#0a1d3f']);
-        $this->glow($img, 540, 450, 520, '#f5c542', 112);
-        $this->rays($img, 540, 450, '#f5c542', 122);
+        $this->gradient($img, ['#3a0d63', '#1d0b45', '#0b2463']);
+        $this->glow($img, 540, 450, 520, '#deb406', 112);
+        $this->rays($img, 540, 450, '#deb406', 122);
         for ($i = 0; $i < 46; $i++) {
-            $this->sparkle($img, mt_rand(30, 1050), mt_rand(30, 1320), mt_rand(5, 16), mt_rand(0, 2) ? '#f5c542' : '#ffffff', mt_rand(20, 70), [540, 450, 260]);
+            $this->sparkle($img, mt_rand(30, 1050), mt_rand(30, 1320), mt_rand(5, 16), mt_rand(0, 2) ? '#deb406' : '#ffffff', mt_rand(20, 70), [540, 450, 260]);
         }
         $this->logo($img, 540, 84, 40);
-        $this->portrait($img, $photo, $name, 540, 470, 200, ['#f5c542', '#fff3c4'], 'circle', '#3a0d63');
-        $this->crown($img, 540, 262, 190, '#f5c542');
-        $this->text($img, $t['headline'], 'GreatVibes-Regular.ttf', 112, 812, '#f5c542', shadow: ['#120326', 4, 4, 30]);
+        $this->portrait($img, $photo, $name, 540, 470, 200, ['#deb406', '#f6ecd2'], 'circle', '#3a0d63');
+        $this->crown($img, 540, 262, 190, '#deb406');
+        $this->text($img, $t['headline'], 'GreatVibes-Regular.ttf', 112, 812, '#deb406', shadow: ['#120326', 4, 4, 30]);
         $this->name($img, $name, 'CinzelDecorative-Bold.ttf', 66, 905, '#ffffff', shadow: ['#120326', 3, 3, 30]);
-        $this->text($img, mb_strtoupper($day->format('j F')), 'Poppins-SemiBold.ttf', 26, 960, '#f5c542', tracking: 8);
+        $this->text($img, mb_strtoupper($day->format('j F')), 'Poppins-SemiBold.ttf', 26, 960, '#deb406', tracking: 8);
         $this->words($img, $t, 1028, 'PlusJakartaSans.ttf', '#ece6fa', '#c8b8ea');
-        $this->text($img, mb_strtoupper(config('church.name')), 'Cinzel.ttf', 22, 1300, '#f5c542', fitWidth: 900);
+        $this->text($img, mb_strtoupper(config('church.name')), 'Cinzel.ttf', 22, 1300, '#deb406', fitWidth: 900);
     }
 
     private function neon(GdImage $img, string $name, Carbon $day, ?GdImage $photo, array $t): void
@@ -311,7 +311,7 @@ class BirthdayCard
             $sh = (int) round($h / $scale);
             imagecopyresampled($img, $bg, 0, 0, (int) ((imagesx($bg) - $sw) / 2), (int) ((imagesy($bg) - $sh) / 2), $w, $h, $sw, $sh);
         } else {
-            $this->gradient($img, ['#0a1d3f', '#13306a']);
+            $this->gradient($img, ['#0b2463', '#13306a']);
         }
 
         if ($l['photo_shape'] !== 'none') {
@@ -320,7 +320,7 @@ class BirthdayCard
             $y = (int) round($l['photo_y'] / 100 * self::HEIGHT);
             $border = $l['photo_border'] ?: null;
             // Initials sit on a white circle, so they need a dark colour.
-            $initials = $this->isLight($l['name_color']) ? '#0a1d3f' : $l['name_color'];
+            $initials = $this->isLight($l['name_color']) ? '#0b2463' : $l['name_color'];
             $this->portrait($img, $photo, $name, $x, $y, $r, $border ? [$border, $border] : null, $l['photo_shape'], $initials);
         }
         $font = self::NAME_FONTS[$l['name_font']][0] ?? 'Poppins-Black.ttf';

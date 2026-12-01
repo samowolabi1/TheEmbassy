@@ -58,9 +58,9 @@
   user-select: text;
 }
 /* Six calm grounds in the church's colours, so each verse feels new. */
-.verse-card--0 { background: linear-gradient(160deg, #0a1d3f, #18325f); }
-.verse-card--1 { background: linear-gradient(160deg, #3b1f4f, #0a1d3f); }
-.verse-card--2 { background: linear-gradient(160deg, #0f3b3a, #0a1d3f); }
+.verse-card--0 { background: linear-gradient(160deg, #0b2463, #16357a); }
+.verse-card--1 { background: linear-gradient(160deg, #3b1f4f, #0b2463); }
+.verse-card--2 { background: linear-gradient(160deg, #0f3b3a, #0b2463); }
 .verse-card--3 { background: linear-gradient(160deg, #5a3b05, #1c1405); }
 .verse-card--4 { background: linear-gradient(160deg, #1d2a52, #4a2a3f); }
 .verse-card--5 { background: linear-gradient(160deg, #102a43, #0b5560); }
@@ -183,7 +183,7 @@
 
 /* The daily verse pop-up (built on the app's dialog box). */
 .daily-verse .ask__box {
-  background: linear-gradient(165deg, #0a1d3f, #18325f);
+  background: linear-gradient(165deg, #0b2463, #16357a);
   color: #fbf8f1;
   border-radius: inherit;
 }

@@ -3,7 +3,7 @@
 <body style="margin: 0; padding: 24px; background: #FBF8F1; font-family: Arial, sans-serif; color: #0B1526">
     <div style="max-width: 520px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; padding: 28px">
         <p style="margin: 0 0 6px; font-size: 13px; font-weight: bold; letter-spacing: 0.1em; color: #8A6304">{{ strtoupper(config('church.short_name')) }}</p>
-        <h1 style="margin: 0 0 16px; font-size: 22px; color: #0A1D3F">Thank you, {{ $gift->name }}</h1>
+        <h1 style="margin: 0 0 16px; font-size: 22px; color: #0b2463">Thank you, {{ $gift->name }}</h1>
         <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px">
             <tr><td style="padding: 6px 0; color: #56627A">Towards</td><td style="padding: 6px 0; font-weight: bold">{{ $gift->fund->name }}</td></tr>
             <tr><td style="padding: 6px 0; color: #56627A">Amount</td><td style="padding: 6px 0; font-weight: bold">₦{{ number_format($gift->amount / 100) }}</td></tr>

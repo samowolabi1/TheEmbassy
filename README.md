@@ -702,6 +702,7 @@ DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_DATABASE=embassy_test DB_USERNAME=... D
 
 Most content is edited in admin: announcements, the declaration, blog articles, the About page and home testimony, the gallery, events, sermons and series, the live stream, funds, and the church's details in Settings & roles. A few things still live in config files:
 
+- **Colours** come from the church logo: royal blue `#0b2463` and crown gold `#d6a80b`. Gold buttons, the top bar and highlights shade from the crown's deep gold (`#c08400`) to its bright gold (`#deb406`), like the logo, and gold buttons shine softly on hover. Text on gold is deep royal blue. They're set once in `resources/css/base.css` (`--navy`, `--gold`, `--gold-grad`); `BRAND_PRIMARY` and `BRAND_ACCENT` in `.env` override them, and a different accent gets the same shading.
 - `config/church.php`: name and branding (from `.env`), navigation, the gold banner shown until staff choose one in Content & announcements, and defaults for what Settings & roles can change
 - `config/content/posts.php`: blog topics, and the starter articles copied into the database the first time migrations run
 - `config/content/about.php`, `config/content/home.php`: the About page and testimony text used until someone saves the page in admin

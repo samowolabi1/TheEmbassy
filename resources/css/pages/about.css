@@ -41,7 +41,7 @@
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: var(--gold);
+  background: var(--gold-grad);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -176,7 +176,7 @@
   height: 40px;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
-  background: var(--gold);
+  background: var(--gold-grad);
   border: 3px solid var(--navy);
 }
 .visit__fact {

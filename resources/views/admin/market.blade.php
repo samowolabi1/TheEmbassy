@@ -12,7 +12,7 @@
     </header>
 
     <div class="stats">
-        <div class="stat-tile" style="background: var(--gold); border-color: var(--gold)">
+        <div class="stat-tile" style="background: var(--gold-grad); border-color: var(--gold)">
             <span class="stat-tile__label" style="color: var(--midnight)">Subscriptions ({{ now()->format('M') }})</span>
             <span class="stat-tile__num" style="color: var(--midnight)">₦{{ number_format($stats['income'] / 100) }}</span>
             <span class="stat-tile__foot" style="color: var(--midnight)">{{ $stats['subscriptions'] }} {{ \Illuminate\Support\Str::plural('payment', $stats['subscriptions']) }}, after coupons</span>

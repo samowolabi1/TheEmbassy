@@ -1,11 +1,17 @@
 /* Design tokens and shared styles, taken from the Royal Tribe style guide. */
 
 :root {
-  /* Brand */
-  --navy: #0a1d3f; /* Royal navy: brand, headers */
-  --gold: #e0aa1e; /* Crown gold: main actions */
-  --midnight: #06132b; /* Text on gold */
-  --wash: #fff1c7; /* Gold wash: chips, selected */
+  /* Brand: the blue and gold of the church logo. */
+  --navy: #0b2463; /* Royal blue (the logo's blue): headers, dark sections */
+  --gold: #d6a80b; /* Crown gold: gold text, lines and icons */
+  --gold-deep: #c08400; /* The darker gold at the edges of the crown */
+  --gold-light: #deb406; /* The bright gold where the crown catches the light */
+  /* Gold surfaces (buttons, the top bar, highlights) shade from deep to light like the logo.
+     The second form is twice as wide, so a button can slide it on hover for a soft shine. */
+  --gold-grad: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-light) 55%, #c99a10 100%);
+  --gold-shine: linear-gradient(110deg, var(--gold-deep) 0%, var(--gold-light) 28%, #c99a10 50%, var(--gold-light) 72%, var(--gold-deep) 100%);
+  --midnight: #081b4b; /* Text on gold: deep royal blue */
+  --wash: #f6ecd2; /* Warm cream: chips, selected, notes */
   --ivory: #fbf8f1; /* Page ground */
   --slate: #56627a; /* Quiet text */
 
@@ -17,11 +23,11 @@
   --line-soft: #f1ece0;
   --field-line: #dcd3bd;
   --sand: #f4efe3;
-  --navy-2: #18325f;
-  --navy-line: #2e4a75;
-  --navy-muted: #6f84a8;
-  --mist: #c5d3e6;
-  --ice: #e6eef7;
+  --navy-2: #16357a;
+  --navy-line: #2c4a8f;
+  --navy-muted: #7184b8;
+  --mist: #c9d4ee;
+  --ice: #e7ecf8;
   --youtube: #c0262d;
   --white: #ffffff;
 
@@ -221,8 +227,16 @@ textarea {
 
 .btn--gold,
 .btn--gold:hover {
-  background: var(--gold);
+  background: var(--gold-shine);
+  background-size: 200% 100%;
+  background-position: 0 0;
   color: var(--midnight);
+  transition: background-position 0.5s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+/* A soft shine across the gold on hover, like light moving over the crown. */
+.btn--gold:hover {
+  background-position: 100% 0;
+  box-shadow: 0 8px 22px rgba(192, 132, 0, 0.28);
 }
 .btn--navy,
 .btn--navy:hover {
@@ -273,7 +287,7 @@ textarea {
   text-transform: uppercase;
 }
 .tag--gold {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .tag--wash {
@@ -352,7 +366,7 @@ textarea {
   color: var(--white);
 }
 .bg-gold {
-  background: var(--gold);
+  background: var(--gold-grad);
   color: var(--midnight);
 }
 .bg-mid {
@@ -634,10 +648,10 @@ input[type='file']:not(.sr-only) {
 .empower-hero--default {
   display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;
   background-image:
-    radial-gradient(90% 120% at 85% 15%, rgba(224, 170, 30, 0.55) 0%, transparent 55%),
+    radial-gradient(90% 120% at 85% 15%, rgba(214, 168, 11, 0.55) 0%, transparent 55%),
     radial-gradient(70% 90% at 10% 100%, rgba(58, 130, 246, 0.35) 0%, transparent 60%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 18l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23ffffff' fill-opacity='0.08'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, #0a1d3f, #18325f 55%, #3b1f6b);
+    linear-gradient(135deg, #0b2463, #16357a 55%, #3b1f6b);
   background-size: cover, cover, 80px 80px, cover;
 }
 .empower-hero--default > span { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 5vw, 56px); line-height: 1.05; color: var(--white); text-shadow: 0 2px 22px rgba(0, 0, 0, 0.25); }

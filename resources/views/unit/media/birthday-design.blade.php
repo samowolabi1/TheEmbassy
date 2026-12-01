@@ -18,7 +18,7 @@
         @csrf
         @method('PUT')
         <section class="box" style="flex: 0 1 420px">
-            <img src="{{ $previewUrl }}" alt="Preview of the design" width="1080" height="1350" data-design-preview style="width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 30px rgba(10, 29, 63, 0.18); transition: opacity 0.2s">
+            <img src="{{ $previewUrl }}" alt="Preview of the design" width="1080" height="1350" data-design-preview style="width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 30px rgba(11, 36, 99, 0.18); transition: opacity 0.2s">
         </section>
 
         <section class="box grow form">

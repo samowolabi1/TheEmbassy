@@ -23,12 +23,12 @@ class BlogDemoSeeder extends Seeder
 {
     /** Cover colours by topic. */
     private const COLOURS = [
-        'Faith' => ['#0a1d3f', '#18325f'],
+        'Faith' => ['#0b2463', '#16357a'],
         'Relationships' => ['#9d174d', '#ec4899'],
         'Career & money' => ['#14532d', '#16a34a'],
         'Campus life' => ['#1e3a8a', '#0ea5e9'],
         'Mental wellness' => ['#3b0764', '#7c3aed'],
-        'Purpose' => ['#92400e', '#e0aa1e'],
+        'Purpose' => ['#92400e', '#d6a80b'],
     ];
 
     public function run(): void
@@ -96,7 +96,7 @@ class BlogDemoSeeder extends Seeder
             imagettftext($img, 78, 0, 104, $y, imagecolorallocate($img, 255, 255, 255), $font, $line);
             $y += 108;
         }
-        imagefilledrectangle($img, 110, $y + 10, 290, $y + 22, imagecolorallocate($img, 224, 170, 30));
+        imagefilledrectangle($img, 110, $y + 10, 290, $y + 22, imagecolorallocate($img, 214, 168, 11));
 
         $tmp = tempnam(sys_get_temp_dir(), 'cover').'.jpg';
         imagejpeg($img, $tmp, 88);

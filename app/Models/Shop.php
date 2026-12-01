@@ -34,8 +34,8 @@ class Shop extends Model
 
     /** Colours a seller can give their shop: name => [main, soft background]. */
     public const ACCENTS = [
-        'navy' => ['Royal navy', '#0a1d3f', '#e6eef7'],
-        'gold' => ['Crown gold', '#9a6b00', '#fff1c7'],
+        'navy' => ['Royal navy', '#0b2463', '#e7ecf8'],
+        'gold' => ['Crown gold', '#9a6b00', '#f6ecd2'],
         'emerald' => ['Emerald', '#0f6b4a', '#e1f4ec'],
         'teal' => ['Teal', '#0b6470', '#ddf2f4'],
         'plum' => ['Plum', '#6b2a6b', '#f4e6f4'],

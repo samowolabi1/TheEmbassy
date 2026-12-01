@@ -15,7 +15,7 @@
         </div>
 
         @if ($bannerNow)
-            <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 18px; border-radius: 14px; background: var(--gold); color: var(--midnight); font-size: 14px; font-weight: 600; margin-bottom: 16px">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 18px; border-radius: 14px; background: var(--gold-grad); color: var(--midnight); font-size: 14px; font-weight: 600; margin-bottom: 16px">
                 <span>{{ $bannerNow['text'] }}</span>
                 <span style="font-weight: 800; text-decoration: underline">{{ $bannerNow['cta'] }} →</span>
             </div>
@@ -94,7 +94,7 @@
                 <div class="preview__screen">
                     <span class="preview__title">Announcements</span>
                     <div style="background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: flex; gap: 10px">
-                        <span style="width: 36px; height: 36px; border-radius: 10px; background: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><x-crown :width="20" :height="17" fill="var(--midnight)" /></span>
+                        <span style="width: 36px; height: 36px; border-radius: 10px; background: var(--gold-grad); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><x-crown :width="20" :height="17" fill="var(--midnight)" /></span>
                         <span class="stack" style="gap: 4px; min-width: 0">
                             <span id="preview-title" style="font-weight: 800; font-size: 14px; color: var(--navy); overflow-wrap: anywhere">Your title</span>
                             <span id="preview-body" style="font-size: 13px; line-height: 1.45; color: var(--body); overflow-wrap: anywhere">Your message</span>

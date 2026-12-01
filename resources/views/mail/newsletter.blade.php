@@ -1,7 +1,7 @@
 @php
     $h2 = 'margin: 28px 0 12px; font-size: 13px; font-weight: bold; letter-spacing: 0.1em; color: #8A6304';
     $item = 'display: block; padding: 14px 0; border-top: 1px solid #EDE6D6; text-decoration: none; color: #0B1526';
-    $title = 'display: block; font-size: 16px; font-weight: bold; color: #0A1D3F; margin-bottom: 4px';
+    $title = 'display: block; font-size: 16px; font-weight: bold; color: #0b2463; margin-bottom: 4px';
     $meta = 'display: block; font-size: 13px; color: #56627A; line-height: 1.5';
 @endphp
 <!DOCTYPE html>
@@ -10,11 +10,11 @@
 <body style="margin: 0; padding: 24px 12px; background: #FBF8F1; font-family: Arial, sans-serif; color: #0B1526">
     <div style="max-width: 560px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; padding: 28px">
         <p style="margin: 0 0 6px; font-size: 13px; font-weight: bold; letter-spacing: 0.1em; color: #8A6304">{{ strtoupper(config('church.short_name')) }} · WEEK OF {{ strtoupper($issue['week_of']->format('j F')) }}</p>
-        <h1 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; color: #0A1D3F">Your week with the Tribe</h1>
+        <h1 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; color: #0b2463">Your week with the Tribe</h1>
         <p style="margin: 0; font-size: 14px; color: #56627A">Sundays · {{ config('church.sunday_time') }} · {{ config('church.address') }}</p>
 
         @if ($issue['declaration'])
-            <div style="margin: 24px 0 0; background: #0A1D3F; color: #FFFFFF; border-radius: 14px; padding: 22px">
+            <div style="margin: 24px 0 0; background: #0b2463; color: #FFFFFF; border-radius: 14px; padding: 22px">
                 <p style="margin: 0 0 10px; font-size: 12px; font-weight: bold; letter-spacing: 0.12em; color: #E3AE24">THIS WEEK'S DECLARATION</p>
                 @foreach ($issue['declaration']->lines as $line)
                     @if (trim((string) $line) !== '')
@@ -65,7 +65,7 @@
         @endif
 
         <p style="margin: 28px 0 0; text-align: center">
-            <a href="{{ route('home') }}#prayer" style="display: inline-block; background: #E3AE24; color: #06132B; text-decoration: none; font-weight: bold; padding: 13px 22px; border-radius: 999px">Send a prayer request</a>
+            <a href="{{ route('home') }}#prayer" style="display: inline-block; background: #E3AE24; color: #081b4b; text-decoration: none; font-weight: bold; padding: 13px 22px; border-radius: 999px">Send a prayer request</a>
         </p>
     </div>
     <p style="max-width: 560px; margin: 16px auto 0; text-align: center; font-size: 12px; color: #56627A; line-height: 1.6">
