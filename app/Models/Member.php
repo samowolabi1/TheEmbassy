@@ -136,6 +136,16 @@ class Member extends Model
     }
 
     /**
+     * The Training unit's classes this member has been in.
+     *
+     * @return HasMany<TrainingEnrolment, $this>
+     */
+    public function trainingEnrolments(): HasMany
+    {
+        return $this->hasMany(TrainingEnrolment::class);
+    }
+
+    /**
      * Every unit they serve in.
      *
      * @return BelongsToMany<Unit, $this>

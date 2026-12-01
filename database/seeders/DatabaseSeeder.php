@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
      */
     public const STARTING_UNITS = [
         'Choir' => 'general', 'Media & tech' => 'media', 'Ushering' => 'general', 'Drama' => 'general', 'Prayer' => 'general', 'Welfare' => 'welfare',
-        'Protocol' => 'general', 'Sunday school' => 'general', 'Training' => 'general',
+        'Protocol' => 'general', 'Sunday school' => 'general', 'Training' => 'training',
     ];
 
     /** The design's example announcements; admin › Clear demo data can remove them. */

@@ -57,6 +57,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('request-media', fn (User $user) => $user->canRequestMedia());
         Gate::define('manage-welfare', fn (User $user, Unit $unit) => $unit->isWelfare() && ($unit->isLedBy($user->member) || $user->canManage('welfare')));
         // Giving records and totals, and control of the token currency, belong to the pastor in charge (super admin) alone.
+        // The Training unit: its HOD and assistant (and staff who manage members or units) run the
+        // classes; the unit's members teach, and take the register for the classes they teach.
+        Gate::define('manage-training', fn (User $user, Unit $unit) => $unit->isTraining() && ($unit->isLedBy($user->member) || $user->canManage('members') || $user->canManage('units')));
+        Gate::define('teach', fn (User $user, Unit $unit) => $unit->isTraining()
+            && (Gate::forUser($user)->allows('manage-training', $unit) || ($user->member !== null && $unit->members()->whereKey($user->member->id)->exists())));
         Gate::define('see-giving', fn (User $user) => $user->isSuperAdmin());
         // Reports across the whole church, exported to Excel: administrators and the pastor in charge only.
         Gate::define('run-reports', fn (User $user) => $user->isAdmin());

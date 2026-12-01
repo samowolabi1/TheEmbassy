@@ -2432,3 +2432,82 @@ input[type='file'] {
   color: var(--white);
   border: 0;
 }
+
+/* ---------- Training unit ---------- */
+.training-needs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+}
+.training-need {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--wash);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.training-need:hover {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.training-need__n {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+}
+.training-student {
+  cursor: pointer;
+}
+.training-student input[type='checkbox'],
+.register-row input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--navy);
+}
+.training-results,
+.training-needs-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--admin-line);
+  background: var(--ivory);
+}
+.training-needs-bar {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  border-top: 0;
+  border-bottom: 1px solid var(--admin-line);
+}
+/* The register: big rows, easy to tick on a phone in class. */
+.register-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.register-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--admin-line);
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--white);
+}
+.register-row:first-child {
+  border-top: 0;
+}
+.register-row:has(input:checked) {
+  background: var(--wash);
+}

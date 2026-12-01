@@ -164,6 +164,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/account', [Account\AccountController::class, 'update'])->name('account.update');
     Route::get('/account/tokens', [Account\AccountController::class, 'tokens'])->name('account.tokens');
     Route::get('/account/messages', [Account\InboxController::class, 'index'])->name('account.inbox');
+    Route::get('/account/classes', [Account\TrainingController::class, 'index'])->name('account.classes');
     Route::get('/account/welfare', [Account\WelfareController::class, 'index'])->name('account.welfare');
     Route::post('/account/welfare', [Account\WelfareController::class, 'store'])->middleware('throttle:5,1')->name('account.welfare.store');
     Route::get('/account/welfare/cases/{case}', [Account\WelfareController::class, 'show'])->name('account.welfare.case');
@@ -298,6 +299,30 @@ Route::middleware(['auth', 'can:lead-unit,unit'])->prefix('units/{unit}')->name(
         Route::post('/{case}/pay', [Unit\WelfareController::class, 'pay'])->name('pay');
         Route::post('/{case}/log', [Unit\WelfareController::class, 'note'])->name('note');
     });
+});
+// The Training unit: the HOD and assistant run classes; its members teach and take the register.
+Route::middleware(['auth', 'can:teach,unit'])->prefix('units/{unit}/training')->name('unit.training.')->group(function () {
+    Route::get('/', [Unit\TrainingController::class, 'index'])->name('index');
+    Route::middleware('can:manage-training,unit')->group(function () {
+        Route::get('/courses', [Unit\TrainingController::class, 'courses'])->name('courses');
+        Route::post('/courses', [Unit\TrainingController::class, 'storeCourse'])->name('courses.store');
+        Route::put('/courses/{course}', [Unit\TrainingController::class, 'updateCourse'])->name('courses.update');
+        Route::get('/needs', [Unit\TrainingController::class, 'needs'])->name('needs');
+        Route::get('/classes/new', [Unit\TrainingController::class, 'create'])->name('create');
+        Route::post('/classes', [Unit\TrainingController::class, 'store'])->name('store');
+        Route::get('/classes/{class}/edit', [Unit\TrainingController::class, 'edit'])->name('edit');
+        Route::put('/classes/{class}', [Unit\TrainingController::class, 'update'])->name('update');
+        Route::delete('/classes/{class}', [Unit\TrainingController::class, 'destroy'])->name('destroy');
+        Route::post('/classes/{class}/status', [Unit\TrainingController::class, 'status'])->name('status');
+        Route::post('/classes/{class}/students', [Unit\TrainingController::class, 'enrol'])->name('enrol');
+        Route::post('/classes/{class}/results', [Unit\TrainingController::class, 'results'])->name('results');
+        Route::post('/classes/{class}/sessions', [Unit\TrainingController::class, 'storeSession'])->name('sessions.store');
+        Route::put('/sessions/{session}', [Unit\TrainingController::class, 'updateSession'])->name('sessions.update');
+        Route::delete('/sessions/{session}', [Unit\TrainingController::class, 'destroySession'])->name('sessions.destroy');
+    });
+    Route::get('/classes/{class}', [Unit\TrainingController::class, 'show'])->name('show');
+    Route::get('/sessions/{session}/register', [Unit\TrainingController::class, 'register'])->name('register');
+    Route::post('/sessions/{session}/register', [Unit\TrainingController::class, 'saveRegister'])->name('register.save');
 });
 // The media unit's tools: equipment, service setup and streaming, social media.
 Route::middleware(['auth', 'can:media-team,unit'])->prefix('units/{unit}/media')->name('unit.')->group(function () {

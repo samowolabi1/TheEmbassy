@@ -71,6 +71,14 @@
                 @if ($member?->status === 'active')
                     <a href="{{ route('account.testimonies') }}" class="app-tile"><span class="app-tile__icon" aria-hidden="true">🙌</span>Testimony</a>
                 @endif
+                @if ($member?->status === 'active')
+                    @php
+                        $inClass = $member->trainingEnrolments()->where('status', 'enrolled')->count();
+                    @endphp
+                    <a href="{{ route('account.classes') }}" class="app-tile"><span class="app-tile__icon" aria-hidden="true">🎓</span>My classes
+                        @if ($inClass) <span class="app-tile__badge app-tile__badge--soft">{{ $inClass }} on</span> @endif
+                    </a>
+                @endif
                 <a href="{{ route('library.index') }}" class="app-tile"><span class="app-tile__icon" aria-hidden="true">📚</span>Library</a>
                 <a href="{{ route('account.feedback') }}" class="app-tile"><span class="app-tile__icon" aria-hidden="true">💡</span>Feedback</a>
                 <a href="{{ route('give') }}" class="app-tile"><span class="app-tile__icon" aria-hidden="true">🎁</span>Give</a>
@@ -81,6 +89,9 @@
                 @foreach ($member->units as $serving)
                     @if ($serving->isMedia() && ! $serving->isLedBy($member))
                         <a href="{{ route('unit.setup.index', $serving) }}" class="btn btn--navy btn--sm">Media team</a>
+                    @endif
+                    @if ($serving->isTraining() && ! $serving->isLedBy($member))
+                        <a href="{{ route('unit.training.index', $serving) }}" class="btn btn--navy btn--sm">Classes I teach</a>
                     @endif
                 @endforeach
             @endif

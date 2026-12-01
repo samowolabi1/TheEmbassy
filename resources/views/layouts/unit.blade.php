@@ -18,6 +18,13 @@
         $nav[] = ['id' => 'welfare-page', 'label' => 'Welfare page', 'route' => 'unit.welfare.page'];
         $nav[] = ['id' => 'welfare-responses', 'label' => 'Offers & messages', 'route' => 'unit.welfare.responses', 'badge' => \App\Models\WelfareResponse::where('status', 'new')->count() ?: null];
     }
+    if ($unit->isTraining() && $user->can('teach', $unit)) {
+        $nav[] = ['id' => 'training', 'label' => 'Classes', 'route' => 'unit.training.index'];
+        if ($user->can('manage-training', $unit)) {
+            $nav[] = ['id' => 'training-needs', 'label' => 'Who needs what', 'route' => 'unit.training.needs'];
+            $nav[] = ['id' => 'training-courses', 'label' => 'Courses', 'route' => 'unit.training.courses'];
+        }
+    }
     if ($unit->isMedia() && $user->can('media-team', $unit)) {
         $nav[] = ['id' => 'equipment', 'label' => 'Equipment', 'route' => 'unit.equipment.index'];
         $nav[] = ['id' => 'setup', 'label' => 'Service setup & streaming', 'route' => 'unit.setup.index'];

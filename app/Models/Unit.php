@@ -22,6 +22,7 @@ class Unit extends Model
         'general' => 'Service unit',
         'welfare' => 'Welfare',
         'media' => 'Media',
+        'training' => 'Training',
     ];
 
     public const DEFAULT_CHECKLIST = [
@@ -92,6 +93,11 @@ class Unit extends Model
     public function isWelfare(): bool
     {
         return $this->kind === 'welfare';
+    }
+
+    public function isTraining(): bool
+    {
+        return $this->kind === 'training';
     }
 
     public function isMedia(): bool

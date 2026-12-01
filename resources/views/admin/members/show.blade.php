@@ -116,6 +116,9 @@
                     <li @class(['is-done' => $member->{$field}])>{{ $member->{$field} ? '✓' : '○' }} {{ $label }}@if (in_array($field, \App\Models\Member::REQUIREMENTS['worker'], true)) <span class="box__note" style="margin: 0">· workers</span>@elseif (in_array($field, \App\Models\Member::REQUIREMENTS['minister'], true)) <span class="box__note" style="margin: 0">· ministers</span>@endif</li>
                 @endforeach
             </ul>
+            @foreach ($member->trainingEnrolments()->with('trainingClass.course')->latest()->get() as $e)
+                <span class="box__note" style="margin: 0">{{ $e->trainingClass->title }} · <strong>{{ $e->statusLabel() }}</strong>{{ $e->decided_at && $e->status !== 'enrolled' ? ', '.$e->decided_at->format('j M Y') : '' }}</span>
+            @endforeach
             <h2>{{ TokenName::title() }}</h2>
             <p class="box__note" style="margin: 0">
                 @if ($member->user)

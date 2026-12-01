@@ -47,6 +47,7 @@ class DemoData
             'Demo youth empowerment programme' => DB::table('empowerment_programmes')->where('slug', 'youth-empowerment-demo')->count(),
             'Services only demo members attended' => count($this->demoServices($members)),
             'Demo first-timer cards' => $this->demoFirstTimers()->count(),
+            'Demo training classes' => DB::table('training_classes')->whereIn('created_by', $users)->count(),
             'Demo welfare needs, items and projects' => DB::table('welfare_needs')->whereIn('title', array_column(WelfareDemoSeeder::NEEDS, 0))->count()
                 + DB::table('welfare_items')->whereIn('name', array_column(WelfareDemoSeeder::ITEMS, 0))->count()
                 + DB::table('welfare_projects')->whereIn('title', array_column(WelfareDemoSeeder::PROJECTS, 0))->count(),
@@ -112,6 +113,8 @@ class DemoData
             $count += DB::table('books')->whereIn('title', $this->demoBookTitles())->delete();
             $count += DB::table('coupons')->where('code', 'DEMO20')->delete();
             $count += $this->demoFirstTimers()->delete();
+            // Classes the demo Training unit set up (their sessions, students and registers go with them).
+            $count += DB::table('training_classes')->whereIn('created_by', $users)->delete();
             // The Welfare page's demo needs, wishlist and projects (what members sent goes with them below).
             $count += DB::table('welfare_needs')->whereIn('title', array_column(WelfareDemoSeeder::NEEDS, 0))->delete();
             $count += DB::table('welfare_items')->whereIn('name', array_column(WelfareDemoSeeder::ITEMS, 0))->delete();

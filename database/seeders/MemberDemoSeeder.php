@@ -459,7 +459,7 @@ class MemberDemoSeeder extends Seeder
             ['name' => 'Gbenga Salami', 'gender' => 'male', 'status' => $a, 'unit' => 'Media & tech'],
             ['name' => 'Hannah Etim', 'gender' => 'female', 'status' => $a, 'unit' => 'Protocol'],
             ['name' => 'Uche Nnaji', 'gender' => 'male', 'status' => $a, 'unit' => 'Ushering', 'married' => true],
-            ['name' => 'Joy Ikenna', 'gender' => 'female', 'status' => $a],
+            ['name' => 'Joy Ikenna', 'gender' => 'female', 'status' => $a, 'unit' => 'Training'],
             ['name' => 'Femi Oladipo', 'gender' => 'male', 'status' => $a],
             // Joined online this week, waiting for approval in admin › Members.
             ['name' => 'Ada Nwachukwu', 'gender' => 'female', 'status' => Member::PENDING],

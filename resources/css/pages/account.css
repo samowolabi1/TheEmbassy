@@ -614,3 +614,92 @@
 .permission-form:has(input[name='kind'][value='absent']:checked) .only-late {
   display: none;
 }
+
+/* My classes */
+.training-next {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--wash);
+  color: var(--navy);
+  line-height: 1.6;
+}
+.training-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.training-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+}
+.training-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  color: var(--navy);
+}
+.training-card__meta {
+  margin: 0;
+  color: var(--body);
+  line-height: 1.6;
+}
+.training-card__dates {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--ivory);
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--body);
+}
+.training-card__dates strong {
+  color: var(--navy);
+}
+.training-record {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 6px 20px;
+}
+.training-record li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.training-record li:first-child {
+  border-top: 0;
+}
+.training-record__mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--midnight);
+}
+.training-record .is-done .training-record__mark {
+  border: 0;
+  background: var(--gold-grad);
+}
+.training-record__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.training-record__main strong {
+  color: var(--navy);
+}
+.training-record__main span {
+  font-size: 15px;
+  color: var(--slate);
+}

@@ -25,6 +25,7 @@ use Database\Seeders\LibraryDemoSeeder;
 use Database\Seeders\MarketDemoSeeder;
 use Database\Seeders\MemberDemoSeeder;
 use Database\Seeders\MoneyDemoSeeder;
+use Database\Seeders\TrainingDemoSeeder;
 use Database\Seeders\WelfareDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -40,7 +41,7 @@ class DemoDataTest extends TestCase
     {
         Mail::fake();
         Storage::fake('public', ['url' => config('filesystems.disks.public.url')]);
-        $this->seed([DatabaseSeeder::class, MemberDemoSeeder::class, MoneyDemoSeeder::class, EventDemoSeeder::class, MarketDemoSeeder::class, LibraryDemoSeeder::class, BlogDemoSeeder::class, EmpowermentDemoSeeder::class, WelfareDemoSeeder::class]);
+        $this->seed([DatabaseSeeder::class, MemberDemoSeeder::class, MoneyDemoSeeder::class, EventDemoSeeder::class, MarketDemoSeeder::class, LibraryDemoSeeder::class, BlogDemoSeeder::class, EmpowermentDemoSeeder::class, WelfareDemoSeeder::class, TrainingDemoSeeder::class]);
 
         // The church's own: its admin, a real member who came to a demo-era service, an article, Crowns.
         $admin = User::factory()->staff('super')->create(['email' => 'pastor@church.org']);
@@ -49,6 +50,8 @@ class DemoDataTest extends TestCase
         $shared->members()->attach($real->id, ['mode' => 'in_person', 'checked_in_at' => now()]);
         $ownNeed = WelfareNeed::create(['title' => 'Our own real need', 'status' => 'open']);
         $this->assertSame(16, WelfareResponse::count());
+        $this->assertSame(3, DB::table('training_classes')->count());
+        $this->assertGreaterThan(10, DB::table('training_enrolments')->count());
         $post = Post::create(['title' => 'Our first real article', 'slug' => 'our-first-real-article', 'topic' => 'Faith', 'swatch' => 'navy', 'published_at' => now()]);
         $ledger = app(Ledger::class);
         $ledger->move(null, $ledger->treasury(), 500, 'mint', 'Real tokens', 'real-mint', $admin);
@@ -57,7 +60,7 @@ class DemoDataTest extends TestCase
         $demoPictures = collect(Storage::disk('public')->allFiles())->count();
         $this->assertGreaterThan(0, $demoPictures);
 
-        $this->actingAs($admin)->get(route('admin.demo-data'))->assertOk()->assertSee('Demo members')->assertSee('Demo sellers and their shops')->assertSee('Example announcements')->assertSee('Demo welfare needs, items and projects');
+        $this->actingAs($admin)->get(route('admin.demo-data'))->assertOk()->assertSee('Demo members')->assertSee('Demo sellers and their shops')->assertSee('Example announcements')->assertSee('Demo welfare needs, items and projects')->assertSee('Demo training classes');
         $this->delete(route('admin.demo-data.clear'), ['confirm' => 'clear'])->assertSessionHasErrors('confirm');
         $this->delete(route('admin.demo-data.clear'), ['confirm' => 'CLEAR', 'starter' => '1'])->assertSessionHasNoErrors();
 
@@ -72,6 +75,8 @@ class DemoDataTest extends TestCase
         $this->assertSame(0, DB::table('empowerment_programmes')->count());
         $this->assertSame(0, Announcement::count());
         $this->assertSame(0, WelfareItem::count() + WelfareProject::count() + WelfareResponse::count());
+        $this->assertSame(0, DB::table('training_classes')->count() + DB::table('training_enrolments')->count() + DB::table('training_attendance')->count());
+        $this->assertSame(5, DB::table('training_courses')->count(), 'The built-in courses stay.');
         $this->assertSame(0, Testimony::where('category', 'welfare')->count());
         $this->assertSame(0, DB::table('coupons')->where('code', 'DEMO20')->count());
         $this->assertSame(0, Storage::disk('public')->allFiles() === [] ? 0 : count(Storage::disk('public')->allFiles()));

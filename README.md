@@ -267,6 +267,18 @@ The welfare unit's HOD and assistant (and pastors) run a confidential case desk:
   - **Offers & messages**: everything sent from the page (item promises, partners, volunteers, messages) lands here with a status, and the HOD and assistant get a push notification and an email.
   - Asking for help stays private: the page sends members to account › Welfare and never shows who has been helped.
 
+### Training
+
+The Training unit runs the church's classes: the baptismal and believers' classes, workers in training, SOD, Bible college and any others it adds. Its HOD and assistant (and pastors and the church office) run them from **Classes** in the unit area; the unit's members are the teachers and reach the classes they teach from "Classes I teach" on their account page.
+
+- **Courses**: the five built in match the records the app keeps on every member, so passing one ticks that record. The team can add others (a marriage class, leadership…), which are kept on record but don't count towards ranks.
+- **Classes**: each time a course runs, with its dates, when and where it meets, an online link and its teachers. Setting one up makes a session each week from the start date; sessions can be moved, renamed, cancelled or added.
+- **Who needs what**: active members who haven't done a class and aren't in one already: everyone for the baptismal and believers' classes, workers and ministers for workers in training, ministers for SOD and Bible college. Tick people and add them to a class; they're told by email, WhatsApp and app notification. People can also be found by name on the class page. Members don't sign themselves up.
+- **Register**: teachers tick who came to each session on their phone ("Take the register" opens today's or the latest session). Attendance is for the record only.
+- **Results**: the exam happens outside the app. The HOD ticks students and records Passed, Not passed yet (with a note, e.g. a resit date), Left the class, or back to In class. Passing ticks the course's record on the member and sends a congratulations message; changing a pass back puts their record as it was. A class with results can't be deleted.
+- **Members** see **My classes** on their account page: the class they're in with its upcoming dates, their record (passed in which class and when, or "from your own answer" for what they said themselves) and what their rank still needs. Staff see each member's classes on their page in admin › Members.
+- **Demo**: `php artisan db:seed --class=TrainingDemoSeeder` (after `MemberDemoSeeder`) adds a running believers' class with registers taken, a finished workers' in training class with results and a baptismal class coming up. The Training HOD is `member24@demo.test` and a teacher `member29@demo.test` (password `demo-password`). Clear demo data removes them.
+
 ### Media
 
 The media unit's team (its members, the HOD and assistant, and staff with the Media role) gets:
