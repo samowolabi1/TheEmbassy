@@ -40,6 +40,9 @@ return [
         ['name' => 'Drama & creative arts', 'text' => 'Tell the gospel through drama, spoken word, dance and design.'],
         ['name' => 'Prayer', 'text' => 'Stand in the gap for the church and pray over every request.'],
         ['name' => 'Outreach & welfare', 'text' => 'Take the love of Christ to campuses, streets and families in need.'],
+        ['name' => 'Protocol', 'text' => 'Receive ministers and guests with honour and keep every service running in order.'],
+        ['name' => 'Sunday school', 'text' => 'Teach the Word in Sunday school and help every member grow in it.'],
+        ['name' => 'Training', 'text' => 'Run the believers\' and baptismal classes, workers in training, SOD and the church\'s other classes.'],
     ],
 
     'faqs' => [

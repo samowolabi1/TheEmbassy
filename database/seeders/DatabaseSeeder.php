@@ -15,6 +15,15 @@ use Illuminate\Support\Carbon;
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * The units a new install starts with (name => kind). Training runs the workers' in training,
+     * believers' and baptismal classes, SOD and the church's other classes.
+     */
+    public const STARTING_UNITS = [
+        'Choir' => 'general', 'Media & tech' => 'media', 'Ushering' => 'general', 'Drama' => 'general', 'Prayer' => 'general', 'Welfare' => 'welfare',
+        'Protocol' => 'general', 'Sunday school' => 'general', 'Training' => 'general',
+    ];
+
     /** The design's example announcements; admin › Clear demo data can remove them. */
     public const STARTER_ANNOUNCEMENTS = [
         ['tag' => 'Prayer', 'tone' => 'wash', 'title' => 'Midweek prayer moves online', 'body' => 'Join on YouTube Live every [Day] at [Time].'],
@@ -54,7 +63,7 @@ class DatabaseSeeder extends Seeder
         $this->seedEvents();
 
         // Units and house fellowships from the design; the church renames or adds to them in admin.
-        foreach (['Choir' => 'general', 'Media & tech' => 'media', 'Ushering' => 'general', 'Drama' => 'general', 'Prayer' => 'general', 'Welfare' => 'welfare'] as $unit => $kind) {
+        foreach (self::STARTING_UNITS as $unit => $kind) {
             Unit::firstOrCreate(['name' => $unit], ['kind' => $kind]);
         }
         foreach (['House 1', 'House 4', 'Campus'] as $fellowship) {

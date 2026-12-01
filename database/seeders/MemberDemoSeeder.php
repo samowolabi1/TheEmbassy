@@ -181,8 +181,8 @@ class MemberDemoSeeder extends Seeder
      */
     private function units(): Collection
     {
-        foreach (['Choir' => 'general', 'Media & tech' => 'media', 'Ushering' => 'general', 'Drama' => 'general', 'Prayer' => 'general', 'Welfare' => 'welfare'] as $name => $kind) {
-            if (Unit::count() < 6) {
+        foreach (DatabaseSeeder::STARTING_UNITS as $name => $kind) {
+            if (Unit::count() < count(DatabaseSeeder::STARTING_UNITS)) {
                 Unit::firstOrCreate(['name' => $name], ['kind' => $kind]);
             }
         }
@@ -448,16 +448,16 @@ class MemberDemoSeeder extends Seeder
             ['name' => 'Esther Okafor', 'gender' => 'female', 'status' => $a, 'unit' => 'Drama'],
             ['name' => 'Samuel Ojo', 'gender' => 'male', 'status' => $a, 'unit' => 'Choir', 'married' => true],
             ['name' => 'Precious Akande', 'gender' => 'female', 'status' => $a, 'unit' => 'Media & tech'],
-            ['name' => 'Michael Ibe', 'gender' => 'male', 'status' => $a],
+            ['name' => 'Michael Ibe', 'gender' => 'male', 'status' => $a, 'unit' => 'Protocol'],
             ['name' => 'Deborah Olawale', 'gender' => 'female', 'status' => $a, 'unit' => 'Welfare'],
             ['name' => 'Joshua Amadi', 'gender' => 'male', 'status' => $a, 'unit' => 'Ushering'],
-            ['name' => 'Ruth Danjuma', 'gender' => 'female', 'status' => $a],
+            ['name' => 'Ruth Danjuma', 'gender' => 'female', 'status' => $a, 'unit' => 'Sunday school'],
             ['name' => 'Peter Oyelaran', 'gender' => 'male', 'status' => $a, 'unit' => 'Prayer', 'married' => true],
             ['name' => 'Favour Chukwu', 'gender' => 'female', 'status' => $a, 'unit' => 'Choir'],
-            ['name' => 'David Afolabi', 'gender' => 'male', 'status' => $a],
+            ['name' => 'David Afolabi', 'gender' => 'male', 'status' => $a, 'unit' => 'Training'],
             ['name' => 'Mercy Johnson', 'gender' => 'female', 'status' => $a, 'unit' => 'Drama'],
             ['name' => 'Gbenga Salami', 'gender' => 'male', 'status' => $a, 'unit' => 'Media & tech'],
-            ['name' => 'Hannah Etim', 'gender' => 'female', 'status' => $a],
+            ['name' => 'Hannah Etim', 'gender' => 'female', 'status' => $a, 'unit' => 'Protocol'],
             ['name' => 'Uche Nnaji', 'gender' => 'male', 'status' => $a, 'unit' => 'Ushering', 'married' => true],
             ['name' => 'Joy Ikenna', 'gender' => 'female', 'status' => $a],
             ['name' => 'Femi Oladipo', 'gender' => 'male', 'status' => $a],

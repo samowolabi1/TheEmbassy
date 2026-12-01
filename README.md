@@ -220,6 +220,8 @@ Only Sundays where attendance was actually taken count as missed, members aren't
 
 ## Units and their heads of department
 
+The church starts with nine units: Choir, Media & tech, Ushering, Drama, Prayer, Welfare, Protocol, Sunday school and Training (which runs the believers' and baptismal classes, workers in training, SOD and the church's other classes). Admin › Units & fellowships renames, adds or removes them; on a site that was already set up, `php artisan migrate` adds Protocol, Sunday school and Training unless units with those names are there.
+
 Each unit (choir, ushering, media, welfare…) has a **head of department (HOD)** and an assistant, set in admin › Units & fellowships. They sign in with their member account and press "Lead {unit}" on their account page to open the unit's own area at `/units/{id}`:
 
 - **Overview**: members, Sunday attendance rate, the next meeting, the rota, members not seen for three weeks, and birthdays coming up.

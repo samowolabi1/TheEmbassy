@@ -80,7 +80,7 @@ class DemoDataTest extends TestCase
         $this->assertTrue($admin->fresh() !== null && $real->fresh() !== null && $post->fresh() !== null);
         $this->assertSame(['Our own real need'], WelfareNeed::pluck('title')->all());
         $this->assertTrue($shared->fresh()?->members()->whereKey($real->id)->exists());
-        $this->assertSame(6, Unit::count());
+        $this->assertSame(count(DatabaseSeeder::STARTING_UNITS), Unit::count());
         $this->assertGreaterThan(300, Verse::count());
 
         // Crowns still add up: the real member keeps 50, the treasury the other 450.
