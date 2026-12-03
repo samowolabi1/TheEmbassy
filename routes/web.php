@@ -4,6 +4,7 @@ use App\Http\Controllers\Account;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ChurchNeedController;
 use App\Http\Controllers\Community;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EmpowermentController;
@@ -49,6 +50,7 @@ Route::post('/welfare/partners', [WelfarePageController::class, 'partner'])->mid
 Route::post('/welfare/volunteers', [WelfarePageController::class, 'volunteer'])->middleware('throttle:6,1')->name('welfare.volunteer');
 Route::post('/welfare/messages', [WelfarePageController::class, 'message'])->middleware('throttle:6,1')->name('welfare.message');
 Route::get('/give', [GiveController::class, 'create'])->name('give');
+Route::post('/give/needs/{need}/provide', [ChurchNeedController::class, 'provide'])->middleware('throttle:6,1')->name('give.provide');
 Route::post('/give', [GiveController::class, 'store'])->middleware('throttle:10,1')->name('give.store');
 Route::get('/give/thanks/{gift}', [GiveController::class, 'thanks'])->middleware('signed')->name('give.thanks');
 
@@ -527,6 +529,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::middleware('can:manage,"finance"')->group(function () {
             Route::get('/finance', [Admin\FinanceController::class, 'index'])->name('finance.index');
+            Route::get('/church-needs', [Admin\ChurchNeedController::class, 'index'])->name('church-needs.index');
+            Route::post('/church-needs', [Admin\ChurchNeedController::class, 'store'])->name('church-needs.store');
+            Route::put('/church-needs/{need}', [Admin\ChurchNeedController::class, 'update'])->name('church-needs.update');
+            Route::delete('/church-needs/{need}', [Admin\ChurchNeedController::class, 'destroy'])->name('church-needs.destroy');
+            Route::post('/church-needs/offers/{pledge}', [Admin\ChurchNeedController::class, 'pledge'])->name('church-needs.pledge');
             Route::get('/finance/export', [Admin\FinanceController::class, 'export'])->name('finance.export');
             Route::post('/finance/gifts', [Admin\FinanceController::class, 'storeGift'])->name('gifts.store');
             Route::delete('/finance/gifts/{gift}', [Admin\FinanceController::class, 'destroyGift'])->name('gifts.destroy');

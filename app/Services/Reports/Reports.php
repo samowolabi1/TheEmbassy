@@ -245,7 +245,7 @@ class Reports
 
     private function giving(Carbon $from, Carbon $to): array
     {
-        $gifts = Gift::with('fund', 'member')->where('status', Gift::PAID)->whereBetween('given_on', [$from, $to])->orderBy('given_on')->get();
+        $gifts = Gift::with('fund', 'member', 'churchNeed', 'welfareNeed')->where('status', Gift::PAID)->whereBetween('given_on', [$from, $to])->orderBy('given_on')->get();
         $naira = fn ($kobo) => $kobo / 100;
 
         return [
@@ -263,8 +263,10 @@ class Reports
                 ['By month', null],
                 ...$gifts->groupBy(fn ($g) => $g->given_on->format('Y-m'))->map(fn ($g, $m) => [Carbon::parse($m.'-01')->format('F Y'), $naira($g->sum('amount')), 'money'])->values()->all(),
             ]],
-            ['name' => 'Gifts', 'columns' => [['Date', 'date'], ['Code'], ['Fund'], ['Name'], ['Member'], ['Email'], ['Method'], ['Amount', 'money'], ['Notes']],
-                'rows' => $gifts->map(fn (Gift $g) => [$g->given_on->toDateString(), $g->code, $g->fund?->name, $g->name, $g->member?->name, $g->email, Gift::METHODS[$g->method] ?? $g->method, $naira($g->amount), $g->notes])->all()],
+            ['name' => 'Gifts', 'columns' => [['Date', 'date'], ['Code'], ['Fund'], ['For'], ['Name'], ['Member'], ['Email'], ['Method'], ['Amount', 'money'], ['Notes']],
+                'rows' => $gifts->map(fn (Gift $g) => [$g->given_on->toDateString(), $g->code, $g->fund?->name,
+                    $g->churchNeed ? 'Church need: '.$g->churchNeed->title : ($g->welfareNeed ? 'Welfare need: '.$g->welfareNeed->title : null),
+                    $g->name, $g->member?->name, $g->email, Gift::METHODS[$g->method] ?? $g->method, $naira($g->amount), $g->notes])->all()],
         ];
     }
 

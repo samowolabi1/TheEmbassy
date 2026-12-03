@@ -32,6 +32,8 @@
         ],
         'MONEY' => [
             ['id' => 'finance', 'area' => 'finance', 'label' => 'Giving', 'route' => 'admin.finance.index'],
+            ['id' => 'church-needs', 'area' => 'finance', 'label' => 'Church needs', 'route' => 'admin.church-needs.index',
+                'badge' => $count('finance', fn () => \App\Models\ChurchNeedPledge::where('status', 'new')->count())],
             ['id' => 'money', 'label' => 'Record income & spending', 'route' => 'admin.money.index'],
             ['id' => 'income', 'area' => 'expenses', 'label' => 'Income & summary', 'route' => 'admin.income.index',
                 'badge' => $count('expenses', fn () => \App\Models\Income::where('status', \App\Models\Income::PENDING)->count())],

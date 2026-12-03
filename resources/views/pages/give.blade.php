@@ -26,15 +26,20 @@
 
             <form method="POST" action="{{ route('give.store') }}#donate" class="give-form" id="donate" data-give-form @if ($paymentsEnabled) data-payments-on @endif novalidate>
                 @csrf
-                @if ($need)
+                @php
+                    // Giving to a welfare need or one of the church's own needs: the same panel for both.
+                    $forNeed = $need ?? $churchNeed;
+                    $isChurchNeed = $churchNeed !== null && $need === null;
+                @endphp
+                @if ($forNeed)
                     <div class="stack" style="gap: 8px">
-                        <span class="give-label">GIVING TO A WELFARE NEED</span>
-                        <span class="give-form__title">{{ $need->title }}</span>
-                        @if ($need->target)
-                            <div class="give-need__bar" role="progressbar" aria-label="Given so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $need->percent() }}"><span style="width: {{ $need->percent() }}%"></span></div>
-                            <span class="give-note" style="text-align: left"><strong>₦{{ number_format(intdiv($need->raised(), 100)) }}</strong> given of ₦{{ number_format(intdiv($need->target, 100)) }}</span>
+                        <span class="give-label">{{ $isChurchNeed ? 'GIVING TO A CHURCH NEED' : 'GIVING TO A WELFARE NEED' }}</span>
+                        <span class="give-form__title">{{ $forNeed->title }}</span>
+                        @if ($forNeed->target)
+                            <div class="give-need__bar" role="progressbar" aria-label="Given so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $forNeed->percent() }}"><span style="width: {{ $forNeed->percent() }}%"></span></div>
+                            <span class="give-note" style="text-align: left"><strong>₦{{ number_format(intdiv($forNeed->raised(), 100)) }}</strong> given of ₦{{ number_format(intdiv($forNeed->target, 100)) }}</span>
                         @endif
-                        <a href="{{ route('welfare') }}#needs" class="give-note give-need__back">Back to the Welfare page</a>
+                        <a href="{{ $isChurchNeed ? route('give').'#church-needs' : route('welfare').'#needs' }}" class="give-note give-need__back">{{ $isChurchNeed ? 'See all the church\'s needs' : 'Back to the Welfare page' }}</a>
                     </div>
                 @else
                     <div class="stack" style="gap: 4px">
@@ -57,10 +62,10 @@
                     </div>
                 </div>
 
-                @if ($need)
-                    {{-- A gift to a need goes to the welfare fund, so there's nothing to choose. --}}
+                @if ($forNeed)
+                    {{-- A gift to a need goes to that need's fund, so there's nothing to choose. --}}
                     <input type="hidden" name="fund" value="{{ $picked->id }}">
-                    <input type="hidden" name="need" value="{{ $need->id }}">
+                    <input type="hidden" name="{{ $isChurchNeed ? 'church_need' : 'need' }}" value="{{ $forNeed->id }}">
                     <p class="give-need">Your gift goes to <strong>{{ $picked->name }}</strong>, for this need.</p>
                 @else
                 <fieldset class="stack funds-wrap">
@@ -80,7 +85,9 @@
                     <input type="text" name="name" value="{{ old('name', $member?->name) }}" maxlength="100" autocomplete="name">
                 </label>
 
-                @php($giveError = $errors->first('amount') ?: $errors->first('fund') ?: $errors->first('email'))
+                @php
+                    $giveError = $errors->first('amount') ?: $errors->first('fund') ?: $errors->first('email') ?: $errors->first('church_need') ?: $errors->first('need');
+                @endphp
                 <p class="give-error" role="alert" @unless ($giveError) hidden @endunless data-give-error>{{ $giveError }}</p>
                 <button type="submit" class="btn btn--gold give-submit">Donate ₦<span data-amount-label>{{ $naira($defaultAmount) }}</span></button>
                 <span class="give-note"><x-icon name="lock" :size="14" /> Card, bank transfer or USSD on the next step, secured by Paystack. Email receipt.</span>
@@ -144,8 +151,86 @@
         @endif
     </section>
 
+    @if ($churchNeeds->isNotEmpty())
+        <section id="church-needs" class="container section--tight stack" style="gap: 20px">
+            <div class="stack" style="gap: 10px; max-width: 720px">
+                <span class="eyebrow">CHURCH NEEDS</span>
+                <h2 class="h2">What God's house needs now.</h2>
+                <p class="lede" style="margin: 0">Give towards one of these, or provide the item yourself. Every gift helps the Tribe worship and serve better.</p>
+            </div>
+            <div class="church-needs">
+                @foreach ($churchNeeds as $cn)
+                    @php
+                        $still = $cn->accepts_items ? $cn->itemsStillNeeded() : null;
+                        $canGiveOnline = $paymentsEnabled && $cn->status === 'open' && $cn->fund?->is_active && $cn->fund?->online;
+                    @endphp
+                    <article @class(['card church-need', 'is-met' => $cn->status !== 'open'])>
+                        @if ($cn->thumbUrl())
+                            <img src="{{ $cn->thumbUrl() }}" alt="" loading="lazy" decoding="async" class="church-need__photo">
+                        @endif
+                        <div class="church-need__body">
+                            <h3 class="church-need__title">{{ $cn->title }}</h3>
+                            @if ($cn->description)<p>{{ $cn->description }}</p>@endif
+                            @if ($cn->target)
+                                <div class="give-need__bar" role="progressbar" aria-label="Given so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $cn->percent() }}"><span style="width: {{ $cn->percent() }}%"></span></div>
+                                <span class="give-note" style="text-align: left"><strong>₦{{ number_format(intdiv($cn->raised(), 100)) }}</strong> of ₦{{ number_format(intdiv($cn->target, 100)) }}</span>
+                            @endif
+                            @if ($cn->accepts_items && $cn->quantity)
+                                <span class="give-note" style="text-align: left">{{ $still === 0 ? 'Enough promised, thank you' : $cn->amountOf($still).' still needed' }}</span>
+                            @endif
+                            @if ($cn->status === 'open')
+                                <div class="church-need__actions">
+                                    @if ($canGiveOnline)
+                                        <a href="{{ route('give', ['church_need' => $cn->id]) }}#donate" class="btn btn--navy btn--md">Give to this</a>
+                                    @elseif ($cn->fund)
+                                        <span class="give-note" style="text-align: left">Give by <a href="#tithes" style="color: inherit; text-decoration: underline">bank transfer</a>: put "{{ $cn->title }}" as the description.</span>
+                                    @endif
+                                    @if ($cn->accepts_items && $still !== 0)
+                                        <details class="church-need__provide" @if ((int) old('church_need_id') === $cn->id && $errors->getBag('provide')->any()) open @endif>
+                                            <summary class="btn btn--outline btn--md">I can provide it</summary>
+                                            <form method="POST" action="{{ route('give.provide', $cn) }}" class="church-need__form" novalidate>
+                                                @csrf
+                                                <input type="hidden" name="church_need_id" value="{{ $cn->id }}">
+                                                <label class="honeypot" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                                                @php
+                                                    $mine = (int) old('church_need_id') === $cn->id;
+                                                @endphp
+                                                @if ($cn->quantity || $cn->unit)
+                                                    <label class="field">How many{{ $cn->unit ? ' ('.$cn->unit.')' : '' }}
+                                                        <input type="number" name="quantity" min="1" max="100000" inputmode="numeric" value="{{ $mine ? old('quantity', 1) : 1 }}" required>
+                                                    </label>
+                                                @endif
+                                                <label class="field">Your name
+                                                    <input type="text" name="name" maxlength="100" autocomplete="name" value="{{ $mine ? old('name') : ($member?->name ?? auth()->user()?->name) }}" required>
+                                                </label>
+                                                <label class="field">Phone
+                                                    <input type="tel" name="phone" maxlength="40" autocomplete="tel" inputmode="tel" value="{{ $mine ? old('phone') : $member?->phone }}" required>
+                                                </label>
+                                                <label class="field">Email (optional)
+                                                    <input type="email" name="email" maxlength="255" autocomplete="email" value="{{ $mine ? old('email') : auth()->user()?->email }}">
+                                                </label>
+                                                <label class="field">Anything we should know (optional)
+                                                    <textarea name="message" maxlength="1000" rows="2" placeholder="e.g. I'll buy them and deliver next Sunday">{{ $mine ? old('message') : '' }}</textarea>
+                                                </label>
+                                                <button type="submit" class="btn btn--gold btn--md">Send my offer</button>
+                                            </form>
+                                        </details>
+                                    @endif
+                                </div>
+                            @else
+                                <span class="pill pill--ok" style="align-self: flex-start">Met, thank you</span>
+                            @endif
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     @if ($appeal)
-        @php($percent = min(100, (int) floor($appealRaised * 100 / max(1, $appeal->target))))
+        @php
+            $percent = min(100, (int) floor($appealRaised * 100 / max(1, $appeal->target)));
+        @endphp
         <section class="container section--tight section--last">
             <div class="building bg-gold">
                 <div class="stack" style="gap: 14px">

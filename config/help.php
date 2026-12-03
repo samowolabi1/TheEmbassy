@@ -193,6 +193,7 @@ return [
                 ['Why can only the pastor in charge see this?', 'Giving is private: who gave what is kept to the pastor in charge (super admin). Other staff record money on "Record income & spending", which doesn\'t show who gave.'],
                 ['How are tithes paid?', 'Tithes and offerings are by bank transfer only. The Give page shows the accounts; online card giving is for donations to funds.'],
                 ['What is a fund?', 'Something people give towards, such as the building fund. A fund can have a target, which shows progress on the Give page.'],
+                ['How do I list what the church needs?', 'Money › Church needs. Add each need (chairs, a generator, roof repairs…) with the fund gifts go to and, if you like, a target and a photo. It shows on the Give page, where people give towards it or offer to provide the item. Mark offered items received and the giver is thanked. The page only shows totals for each need, never who gave money.'],
             ],
         ],
 

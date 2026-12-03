@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BankAccount;
+use App\Models\ChurchNeed;
 use App\Models\Fund;
 use App\Models\Gift;
 use App\Models\WelfareNeed;
@@ -39,10 +40,19 @@ class GiveController extends Controller
         } else {
             $need = null;
         }
+        // Giving to one of the church's own needs: its fund, and nothing else to choose.
+        $churchNeed = ! $need && $request->filled('church_need') ? ChurchNeed::where('status', 'open')->find((int) $request->query('church_need')) : null;
+        if ($churchNeed && ($fund = $donationFunds->firstWhere('id', $churchNeed->fund_id))) {
+            $picked = $fund;
+        } else {
+            $churchNeed = null;
+        }
 
         return view('pages.give', [
             'picked' => $picked,
             'need' => $need,
+            'churchNeed' => $churchNeed,
+            'churchNeeds' => ChurchNeed::showing()->with('fund')->get(),
             'presets' => [5000, 10000, 20000, 50000],
             'defaultAmount' => 10000,
             'funds' => $donationFunds,
@@ -68,8 +78,10 @@ class GiveController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'name' => ['nullable', 'string', 'max:100'],
             'need' => ['nullable', 'integer', Rule::exists('welfare_needs', 'id')->where('status', 'open')],
+            'church_need' => ['nullable', 'integer', 'prohibits:need', Rule::exists('church_needs', 'id')->where('status', 'open')],
         ], [
             'need.*' => 'That welfare need has just been met or closed. Your gift can still go to welfare in general.',
+            'church_need.*' => 'That church need has just been met or closed. Thank you! Your gift can still go to one of the funds below.',
             'amount.min' => 'Please enter an amount of at least ₦'.number_format(config('finance.min_gift')).'.',
             'fund.*' => 'Choose a donation to give towards. Tithes and offerings are by bank transfer.',
         ]);
@@ -77,6 +89,14 @@ class GiveController extends Controller
         // A gift to a welfare need always goes to the welfare fund, whatever fund came with it.
         if (! empty($data['need'])) {
             $data['fund'] = $welfare->fund()?->id ?? $data['fund'];
+        }
+        // A gift to a church need goes to that need's fund.
+        if (! empty($data['church_need'])) {
+            $needFund = ChurchNeed::find($data['church_need'])?->fund;
+            if (! $needFund?->is_active || ! $needFund->online) {
+                throw ValidationException::withMessages(['church_need' => 'Gifts to this need are by bank transfer for now. Please use the accounts below.']);
+            }
+            $data['fund'] = $needFund->id;
         }
 
         if (! $payments->enabled()) {
@@ -87,6 +107,7 @@ class GiveController extends Controller
         $gift = Gift::create([
             'fund_id' => $data['fund'],
             'welfare_need_id' => $data['need'] ?? null,
+            'church_need_id' => $data['church_need'] ?? null,
             'member_id' => $member?->id,
             'name' => ($data['name'] ?? null) ?: ($member?->name ?? 'Guest giver'),
             'email' => $data['email'],

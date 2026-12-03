@@ -395,3 +395,75 @@ fieldset {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
+
+/* The church's own needs */
+.church-needs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.church-need {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.church-need.is-met {
+  opacity: 0.8;
+}
+.church-need__photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.church-need__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+}
+.church-need__body p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--body);
+}
+.church-need__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.church-need__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.church-need__provide {
+  width: 100%;
+}
+.church-need__provide > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.church-need__provide > summary::-webkit-details-marker {
+  display: none;
+}
+.church-need__provide[open] > summary {
+  margin-bottom: 12px;
+}
+.church-need__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--ivory);
+}
+.church-need__form .field input,
+.church-need__form .field textarea {
+  font-size: 16px;
+}
+.church-need__form .btn {
+  align-self: flex-start;
+}

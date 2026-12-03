@@ -3,6 +3,7 @@
 namespace App\Services\Admin;
 
 use App\Models\User;
+use Database\Seeders\ChurchNeedDemoSeeder;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\LibraryDemoSeeder;
 use Database\Seeders\MemberDemoSeeder;
@@ -21,7 +22,8 @@ use Illuminate\Support\Facades\Storage;
  * Demo records are found by what the demo made them with: people with an @demo.test email
  * (members, sellers and demo staff) and everything that belongs to them; blog articles and
  * events whose address starts "demo-"; the demo library books, empowerment programme, coupon,
- * first-timer cards and fellowships; the Welfare page's demo needs, items and projects; and the
+ * first-timer cards and fellowships; the Welfare page's demo needs, items and projects; the demo
+ * church needs; and the
  * services that only demo members attended.
  */
 class DemoData
@@ -47,6 +49,7 @@ class DemoData
             'Demo youth empowerment programme' => DB::table('empowerment_programmes')->where('slug', 'youth-empowerment-demo')->count(),
             'Services only demo members attended' => count($this->demoServices($members)),
             'Demo first-timer cards' => $this->demoFirstTimers()->count(),
+            'Demo church needs' => DB::table('church_needs')->whereIn('title', array_column(ChurchNeedDemoSeeder::NEEDS, 0))->count(),
             'Demo training classes' => DB::table('training_classes')->whereIn('created_by', $users)->count(),
             'Demo welfare needs, items and projects' => DB::table('welfare_needs')->whereIn('title', array_column(WelfareDemoSeeder::NEEDS, 0))->count()
                 + DB::table('welfare_items')->whereIn('name', array_column(WelfareDemoSeeder::ITEMS, 0))->count()
@@ -93,6 +96,7 @@ class DemoData
                 $this->paths('birthday_celebrations', fn ($q) => $q->whereIn('member_id', $members)),
                 $this->paths('incomes', fn ($q) => $q->whereIn('recorded_by', $users)),
                 $this->paths('expenses', fn ($q) => $q->whereIn('requested_by', $users)),
+                $this->paths('church_needs', fn ($q) => $q->whereIn('title', array_column(ChurchNeedDemoSeeder::NEEDS, 0))),
                 $this->paths('welfare_projects', fn ($q) => $q->whereIn('title', array_column(WelfareDemoSeeder::PROJECTS, 0))),
             );
 
@@ -113,6 +117,8 @@ class DemoData
             $count += DB::table('books')->whereIn('title', $this->demoBookTitles())->delete();
             $count += DB::table('coupons')->where('code', 'DEMO20')->delete();
             $count += $this->demoFirstTimers()->delete();
+            // The demo's church needs (offers for them go too).
+            $count += DB::table('church_needs')->whereIn('title', array_column(ChurchNeedDemoSeeder::NEEDS, 0))->delete();
             // Classes the demo Training unit set up (their sessions, students and registers go with them).
             $count += DB::table('training_classes')->whereIn('created_by', $users)->delete();
             // The Welfare page's demo needs, wishlist and projects (what members sent goes with them below).

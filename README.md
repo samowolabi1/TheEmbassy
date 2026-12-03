@@ -13,7 +13,7 @@ The public website, built with [Laravel](https://laravel.com) 13 from the "RCCG 
 | `/gallery` | Photo and video albums by year; `/gallery/{album}` opens a full-screen viewer with swipe, download and a shareable link to each photo |
 | `/events` | Featured event with countdown, monthly calendar, regular gatherings; `/events/{slug}` for RSVPs and tickets |
 | `/welfare` | The Welfare page: about the unit, how it helps and decides, asking for help (members only, privately from their account), giving to welfare or to a current need, an items wishlist, becoming a partner, volunteering, projects, impact and testimonies, the welfare calendar, and a message form |
-| `/give` | Tithes and offerings by bank transfer (the church's accounts in each currency), donations by transfer or online through Paystack, appeal progress |
+| `/give` | Tithes and offerings by bank transfer (the church's accounts in each currency), donations by transfer or online through Paystack, appeal progress, and the church's own needs (give towards one, or offer to provide the item) |
 | `/market` | The member marketplace for products and services; `/market/open-a-shop` to apply |
 | `/notices` | Paid notice board for other churches and businesses; `/notices/advertise` to place one |
 | `/join`, `/login`, `/account` | Membership sign-up, sign-in, and the member's own page: quick links to mark attendance, join online, messages, welfare, community, tokens and give; details |
@@ -266,6 +266,16 @@ The welfare unit's HOD and assistant (and pastors) run a confidential case desk:
   - **Welfare calendar**: projects, open welfare packages and upcoming events tagged or titled welfare or outreach.
   - **Offers & messages**: everything sent from the page (item promises, partners, volunteers, messages) lands here with a status, and the HOD and assistant get a push notification and an email.
   - Asking for help stays private: the page sends members to account › Welfare and never shows who has been helped.
+
+### Church needs
+
+What the church itself needs (chairs, a generator, a projector, roof repairs…) is listed on the Give page under **Church needs**, run from admin › Money › **Church needs** by staff with the Giving area (pastors, finance, administrators).
+
+- **Each need** has a title, a short description, an optional photo, the fund gifts go to, an optional target (with a progress bar), and money given by cash or transfer added by hand. Needs met stay on the page with "Met, thank you"; closed ones come off.
+- **Give to this** opens the Give form with the need at the top and its fund chosen; the gift is linked to the need and counts towards it. When the need's fund is transfer-only (or online giving isn't switched on), the card says to give by bank transfer with the need's name as the description.
+- **I can provide it**: if the need takes items ("100 chairs"), people offer to provide them (how many, name, phone, a note). Promised items come off "still needed" straight away. Staff with the Giving area get an email and notification; marking an offer received thanks the giver by email and WhatsApp.
+- A need people gave to is closed rather than deleted, so its gifts stay on record. The Giving report shows which need each gift was for.
+- **Demo**: `php artisan db:seed --class=ChurchNeedDemoSeeder` adds five needs (one met) and, with the demo members, items offered and received. Clear demo data removes them.
 
 ### Training
 
